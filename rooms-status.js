@@ -7,7 +7,7 @@
 
   const style = document.createElement("style");
   style.textContent =
-    ".room-status{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 0;padding:0;list-style:none}" +
+    ".room-status{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 18px;padding:0;list-style:none}" +
     ".room-status li{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:999px;font-size:.9rem;font-weight:700;line-height:1.3}" +
     ".room-status li::before{content:'';width:.6rem;height:.6rem;border-radius:50%;background:currentColor}" +
     ".room-status li[data-state=available]{background:#e6f6ec;color:#146c2e}" +
