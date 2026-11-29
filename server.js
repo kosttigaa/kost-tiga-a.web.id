@@ -799,7 +799,7 @@ function generateRegistrationPdf(entry) {
 
   add2("0.141 0.176 0.161 rg");
   add2(`BT /F2 8 Tf 46 ${y2 - 20} Td ([ TERVERIFIKASI SECARA ELEKTRONIK ]) Tj ET`);
-  add2(`BT /F2 8 Tf 360 ${y2 - 20} Td ([ TERTANDA RESMI SISTEM KOST 3A ]) Tj ET`);
+  add2(`BT /F2 8 Tf 360 ${y2 - 20} Td ([ TERTANDA RESMI SISTEM KOST TIGA A ]) Tj ET`);
 
   add2(`BT /F2 9.5 Tf 46 ${y2 - 42} Td (${escapePdf(entry.fullName)}) Tj ET`);
   add2(`BT /F1 7.5 Tf 46 ${y2 - 54} Td (NIK KTP: ${escapePdf(entry.nik)}) Tj ET`);
