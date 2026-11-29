@@ -1,3 +1,4 @@
+import { useState, useMemo } from 'react';
 import Modal from '../common/Modal';
 import { getRoomLocation } from '../../utils/formatters';
 
@@ -5,11 +6,58 @@ export default function TransactionModal({
   isOpen,
   onClose,
   rooms,
+  tenants = [],
   roomByNumber,
   initialData = null,
   onSave,
 }) {
+  const [category, setCategory] = useState(initialData?.category || 'Sewa Kamar');
+  const [roomNumber, setRoomNumber] = useState(initialData?.roomNumber ? String(initialData.roomNumber) : '-');
+  const [tenantName, setTenantName] = useState(initialData?.tenantName || '');
+  const [amount, setAmount] = useState(initialData?.amount ? String(initialData.amount) : '');
+
+  const activeTenants = useMemo(
+    () =>
+      [...tenants]
+        .filter((t) => t?.name)
+        .sort((a, b) => a.name.localeCompare(b.name, 'id')),
+    [tenants]
+  );
+
   if (!isOpen) return null;
+
+  const isMonthlyRent = category === 'Sewa Kamar';
+
+  const handleTenantSelect = (e) => {
+    const selectedName = e.target.value;
+    setTenantName(selectedName);
+    const matchedTenant = activeTenants.find((t) => t.name === selectedName);
+    if (matchedTenant) {
+      if (matchedTenant.roomNumber) {
+        const roomStr = String(matchedTenant.roomNumber);
+        setRoomNumber(roomStr);
+        const room = roomByNumber?.get(roomStr);
+        if (room?.price && (!amount || activeTenants.some((t) => String(roomByNumber?.get(String(t.roomNumber))?.price) === amount))) {
+          setAmount(String(room.price));
+        }
+      }
+    }
+  };
+
+  const handleRoomChange = (e) => {
+    const selectedRoom = e.target.value;
+    setRoomNumber(selectedRoom);
+    if (isMonthlyRent && selectedRoom !== '-') {
+      const matchedTenant = activeTenants.find((t) => String(t.roomNumber) === selectedRoom);
+      if (matchedTenant) {
+        setTenantName(matchedTenant.name);
+      }
+      const room = roomByNumber?.get(selectedRoom);
+      if (room?.price && (!amount || activeTenants.some((t) => String(roomByNumber?.get(String(t.roomNumber))?.price) === amount))) {
+        setAmount(String(room.price));
+      }
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -17,10 +65,10 @@ export default function TransactionModal({
     onSave({
       date: fd.get('date'),
       type: fd.get('type'),
-      category: fd.get('category'),
-      amount: fd.get('amount'),
-      roomNumber: fd.get('roomNumber') || '-',
-      tenantName: fd.get('tenantName') || '-',
+      category,
+      amount,
+      roomNumber: roomNumber || '-',
+      tenantName: tenantName || '-',
       note: fd.get('note')
     });
   };
@@ -56,7 +104,8 @@ export default function TransactionModal({
           <label className="text-xs font-semibold text-slate-600 block mb-1">Kategori Transaksi</label>
           <select
             name="category"
-            defaultValue={initialData?.category || 'Sewa Kamar'}
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
             className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
           >
             <option value="Sewa Kamar">Sewa Kamar Bulanan</option>
@@ -75,7 +124,8 @@ export default function TransactionModal({
             required
             type="number"
             name="amount"
-            defaultValue={initialData?.amount || ''}
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
             placeholder="Misal: 1500000"
             className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none font-bold"
           />
@@ -86,23 +136,46 @@ export default function TransactionModal({
             <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar (Opsional)</label>
             <select
               name="roomNumber"
-              defaultValue={initialData?.roomNumber ? String(initialData.roomNumber) : '-'}
+              value={roomNumber}
+              onChange={handleRoomChange}
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
             >
               <option value="-">Umum</option>
               {rooms.map(room => (
-                <option key={room.id} value={room.number}>{getRoomLocation(room.number, roomByNumber)}</option>
+                <option key={room.id} value={String(room.number)}>{getRoomLocation(room.number, roomByNumber)}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Nama Penghuni (Opsional)</label>
-            <input
-              name="tenantName"
-              defaultValue={initialData?.tenantName || ''}
-              placeholder="Nama penyewa"
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
-            />
+            <label className="text-xs font-semibold text-slate-600 block mb-1">
+              {isMonthlyRent ? 'Nama Penghuni' : 'Nama Penghuni (Opsional)'}
+            </label>
+            {isMonthlyRent ? (
+              <select
+                name="tenantName"
+                value={tenantName}
+                onChange={handleTenantSelect}
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
+              >
+                <option value="">-- Pilih Penghuni --</option>
+                {tenantName && !activeTenants.some((t) => t.name === tenantName) && (
+                  <option value={tenantName}>{tenantName}</option>
+                )}
+                {activeTenants.map((tenant) => (
+                  <option key={tenant.id} value={tenant.name}>
+                    {tenant.name}{tenant.roomNumber ? ` (${getRoomLocation(tenant.roomNumber, roomByNumber)})` : ''}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                name="tenantName"
+                value={tenantName}
+                onChange={(e) => setTenantName(e.target.value)}
+                placeholder="Nama penyewa"
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
+              />
+            )}
           </div>
         </div>
 

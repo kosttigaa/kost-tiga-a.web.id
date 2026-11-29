@@ -807,6 +807,7 @@ export default function App() {
           setTrxInitialData(null);
         }}
         rooms={rooms}
+        tenants={tenants}
         roomByNumber={roomByNumber}
         initialData={trxInitialData}
         onSave={handleSaveTransaction}
