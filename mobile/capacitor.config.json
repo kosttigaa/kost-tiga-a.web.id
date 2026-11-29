@@ -1,0 +1,16 @@
+{
+  "appId": "id.web.kosttigaa.dashboard",
+  "appName": "Kost Tiga A Dashboard",
+  "webDir": "www",
+  "server": {
+    "url": "https://kost-tiga-a.web.id/dashboard/",
+    "cleartext": false,
+    "allowNavigation": [
+      "kost-tiga-a.web.id",
+      "*.kost-tiga-a.web.id"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

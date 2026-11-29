@@ -32,7 +32,7 @@ const contentTypes = new Map([
   [".webp", "image/webp"],
 ]);
 const privateFiles = new Set(["server.js", "admin-logs.html"]);
-const privateDirectories = new Set(["test", "data", "scripts"]);
+const privateDirectories = new Set(["test", "data", "scripts", "mobile"]);
 const clickTargets = new Set(["athaya", "alya"]);
 const roomTypes = ["ac", "nonac"];
 const clickPages = new Set(["index.html", "2.html", "3.html", "4.html", "5.html", "6.html"]);
