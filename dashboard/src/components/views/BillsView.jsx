@@ -21,6 +21,7 @@ import {
   getRoomLocation,
   getRoomTypeLabel,
   computeDueDateForMonth,
+  getTransactionBillingMonth,
   isTenantPaidForMonth,
 } from '../../utils/formatters';
 
@@ -117,12 +118,12 @@ export default function BillsView({
         isDueSoon = daysDiff > 0 && daysDiff <= 7;
       }
 
-      // 2. Transaksi sewa di bulan ini (jika ada)
+      // 2. Transaksi sewa untuk periode bulan ini (jika ada)
       const matchingReceipt = transactions.find(
         (trx) =>
           trx.type === 'income' &&
           (trx.category === 'Sewa Kamar' || !trx.category) &&
-          trx.date?.startsWith(activeMonthKey) &&
+          getTransactionBillingMonth(trx) === activeMonthKey &&
           (trx.tenantName === tenant.name || String(trx.roomNumber) === String(tenant.roomNumber))
       );
 

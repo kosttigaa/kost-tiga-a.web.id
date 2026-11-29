@@ -58,6 +58,18 @@ export const computeDueDateForMonth = (tenant, year, month) => {
   return `${year}-${String(month + 1).padStart(2, '0')}-${String(safeDay).padStart(2, '0')}`;
 };
 
+export const getTransactionBillingMonth = (trx) => {
+  if (!trx) return null;
+  if (trx.billingMonth && /^\d{4}-\d{2}$/.test(trx.billingMonth)) {
+    return trx.billingMonth;
+  }
+  const noteMatch = /periode jatuh tempo \d{2}-(\d{2})-(\d{4})/i.exec(String(trx.note ?? ''));
+  if (noteMatch) {
+    return `${noteMatch[2]}-${noteMatch[1]}`;
+  }
+  return trx.date ? String(trx.date).slice(0, 7) : null;
+};
+
 export const isTenantPaidForMonth = (tenant, monthKey, transactions = []) => {
   if (!tenant) return false;
 
@@ -68,12 +80,12 @@ export const isTenantPaidForMonth = (tenant, monthKey, transactions = []) => {
     return false;
   }
 
-  // 2. Transaksi pemasukan sewa kamar di bulan ini
+  // 2. Transaksi pemasukan sewa kamar untuk periode bulan ini
   const hasIncomeTrx = transactions.some(
     (trx) =>
       trx.type === 'income' &&
       (trx.category === 'Sewa Kamar' || !trx.category) &&
-      trx.date?.startsWith(monthKey) &&
+      getTransactionBillingMonth(trx) === monthKey &&
       (trx.tenantName === tenant.name || String(trx.roomNumber) === String(tenant.roomNumber))
   );
   if (hasIncomeTrx) return true;

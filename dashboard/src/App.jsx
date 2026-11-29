@@ -472,14 +472,16 @@ export default function App() {
   const handlePayBill = (tenant, dueDateForMonth = null) => {
     const room = roomByNumber.get(String(tenant.roomNumber));
     const targetDue = dueDateForMonth || tenant.dueDate;
+    const todayIso = new Date().toISOString().split('T')[0];
     setTrxInitialData({
       type: 'income',
       category: 'Sewa Kamar',
       amount: room ? room.price : '',
       roomNumber: tenant.roomNumber,
       tenantName: tenant.name,
+      billingMonth: (targetDue || todayIso).slice(0, 7),
       note: `Pembayaran sewa ${getRoomLocation(tenant.roomNumber, roomByNumber)} periode jatuh tempo ${formatDate(targetDue)}`,
-      date: new Date().toISOString().split('T')[0],
+      date: todayIso,
     });
     setIsTrxModalOpen(true);
   };
@@ -504,12 +506,13 @@ export default function App() {
 
   // Transaction Actions
   const handleSaveTransaction = (trxData) => {
+    const fallbackMonth = trxData.date ? trxData.date.slice(0, 7) : `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
+    const trxMonth = trxData.billingMonth || fallbackMonth;
     setTransactions(prev => [
       { ...trxData, id: getNextTransactionId(prev), amount: Number(trxData.amount) },
       ...prev,
     ]);
     if (trxData.type === 'income' && trxData.tenantName) {
-      const trxMonth = trxData.date ? trxData.date.slice(0, 7) : `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
       setTenants(tenants.map(t => {
         if (t.name === trxData.tenantName || String(t.roomNumber) === String(trxData.roomNumber)) {
           const monthlyStatus = { ...(t.monthlyStatus || {}), [trxMonth]: 'paid' };

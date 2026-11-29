@@ -15,6 +15,10 @@ export default function TransactionModal({
   const [roomNumber, setRoomNumber] = useState(initialData?.roomNumber ? String(initialData.roomNumber) : '-');
   const [tenantName, setTenantName] = useState(initialData?.tenantName || '');
   const [amount, setAmount] = useState(initialData?.amount ? String(initialData.amount) : '');
+  const [billingMonth, setBillingMonth] = useState(
+    initialData?.billingMonth ||
+      (initialData?.date || new Date().toISOString().split('T')[0]).slice(0, 7)
+  );
 
   const activeTenants = useMemo(
     () =>
@@ -33,6 +37,9 @@ export default function TransactionModal({
     setTenantName(selectedName);
     const matchedTenant = activeTenants.find((t) => t.name === selectedName);
     if (matchedTenant) {
+      if (!initialData?.billingMonth && matchedTenant.dueDate) {
+        setBillingMonth(String(matchedTenant.dueDate).slice(0, 7));
+      }
       if (matchedTenant.roomNumber) {
         const roomStr = String(matchedTenant.roomNumber);
         setRoomNumber(roomStr);
@@ -69,6 +76,7 @@ export default function TransactionModal({
       amount,
       roomNumber: roomNumber || '-',
       tenantName: tenantName || '-',
+      ...(isMonthlyRent && billingMonth ? { billingMonth } : {}),
       note: fd.get('note')
     });
   };
@@ -130,6 +138,20 @@ export default function TransactionModal({
             className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none font-bold"
           />
         </div>
+
+        {isMonthlyRent && (
+          <div>
+            <label className="text-xs font-semibold text-slate-600 block mb-1">Periode Tagihan (Bulan Sewa)</label>
+            <input
+              type="month"
+              required
+              name="billingMonth"
+              value={billingMonth}
+              onChange={(e) => setBillingMonth(e.target.value)}
+              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
+            />
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-3">
           <div>
