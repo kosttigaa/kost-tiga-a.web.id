@@ -10,7 +10,7 @@ export default function Logo3A({ size = 'md', className = '' }) {
 
   return (
     <img
-      src="/apple-touch-icon.png"
+      src={`${import.meta.env.BASE_URL}apple-touch-icon.png`}
       alt="Logo 3A"
       className={`inline-block shrink-0 select-none object-contain transition-transform hover:scale-105 ${selectedSize} ${className}`}
       draggable={false}

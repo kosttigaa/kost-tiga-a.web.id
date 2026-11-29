@@ -18,7 +18,7 @@ export default function ReceiptModal({
       }}
     >
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden p-4 sm:p-6 border border-slate-200 print:border-none print:shadow-none print:p-0 print:max-w-none max-h-[94vh] overflow-y-auto">
-        <div id="receipt-area" className="border-2 border-dashed border-[#bca878] p-6 rounded-2xl bg-[#fffdf8]">
+        <div id="receipt-area" className="relative border-2 border-dashed border-[#bca878] p-6 rounded-2xl bg-[#fffdf8]">
           <div className="text-center pb-4 border-b border-dashed border-slate-300">
             <div className="flex justify-center mb-2">
               <Logo3A size="lg" className="brand-logo-print" />
@@ -56,7 +56,7 @@ export default function ReceiptModal({
             <span className="text-lg font-black text-[#1f3028]">{formatRupiah(receiptTrx.amount)}</span>
           </div>
 
-          <div className="pt-4 flex justify-between items-end text-[11px] text-slate-500">
+          <div className="pt-8 flex justify-between items-end text-[11px] text-slate-500">
             <div>
               <p className="italic font-bold text-[#354c3f]">Status: LUNAS SAH</p>
               <p className="text-[10px] text-slate-400">Dicetak digital otomatis</p>
@@ -65,6 +65,15 @@ export default function ReceiptModal({
               <p className="mb-8">Pengelola Kost,</p>
               <p className="font-bold text-slate-900 border-t border-slate-400 pt-1">Kost Tiga A</p>
             </div>
+          </div>
+
+          <div
+            aria-label="Stempel Lunas"
+            className="pointer-events-none select-none absolute bottom-14 left-7 -rotate-12 border-[3px] border-double border-red-600/85 text-red-600/90 px-3 py-1 rounded-sm bg-red-50/15 flex items-center justify-center"
+          >
+            <span className="block text-sm font-black tracking-[0.22em] pl-[0.22em] leading-none">
+              LUNAS
+            </span>
           </div>
         </div>
 

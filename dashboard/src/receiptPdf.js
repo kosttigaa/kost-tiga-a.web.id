@@ -53,13 +53,13 @@ export const downloadReceiptPdf = async ({ id, rows, amount }) => {
   doc.setFontSize(9.5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(36, 45, 41);
-  doc.text('JUMLAH BAYAR:', left, y);
+  doc.text('JUMLAH BAYAR:', left + 3, y + 2);
   doc.setFontSize(12);
   doc.setTextColor(31, 48, 40);
-  doc.text(amount, right, y, { align: 'right' });
-  y += 4;
+  doc.text(amount, right - 3, y + 2, { align: 'right' });
+  y += 10;
   dashedLine();
-  y += 8;
+  y += 7;
 
   doc.setFontSize(8);
   doc.setFont('helvetica', 'italic');
@@ -67,7 +67,47 @@ export const downloadReceiptPdf = async ({ id, rows, amount }) => {
   doc.text('Status: LUNAS SAH', left, y);
   doc.setFont('helvetica', 'normal');
   doc.text('Pengelola Kost,', right, y, { align: 'right' });
-  y += 16;
+
+  // Stempel LUNAS tinta merah (tepat di tengah kotak miring)
+  const stampX = 32;
+  const stampY = y + 10;
+  const stampDeg = 12;
+  const rad = (stampDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  const drawRotatedBox = (cx, cy, w, h) => {
+    const hw = w / 2;
+    const hh = h / 2;
+    const pt = (dx, dy) => [cx + dx * cos + dy * sin, cy - dx * sin + dy * cos];
+    const p1 = pt(-hw, -hh);
+    const p2 = pt(hw, -hh);
+    const p3 = pt(hw, hh);
+    const p4 = pt(-hw, hh);
+    doc.line(p1[0], p1[1], p2[0], p2[1]);
+    doc.line(p2[0], p2[1], p3[0], p3[1]);
+    doc.line(p3[0], p3[1], p4[0], p4[1]);
+    doc.line(p4[0], p4[1], p1[0], p1[1]);
+  };
+
+  doc.setDrawColor(215, 38, 38);
+  doc.setLineWidth(0.55);
+  drawRotatedBox(stampX, stampY, 27, 9);
+  doc.setLineWidth(0.2);
+  drawRotatedBox(stampX, stampY, 25, 7);
+
+  const stampLabel = 'L U N A S';
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(215, 38, 38);
+  const tw = doc.getTextWidth(stampLabel);
+  const baselineOffset = 1.25;
+  const textX = stampX + (-tw / 2) * cos + baselineOffset * sin;
+  const textY = stampY - (-tw / 2) * sin + baselineOffset * cos;
+  doc.text(stampLabel, textX, textY, { angle: stampDeg });
+  doc.setLineWidth(0.2);
+
+  y += 17;
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(36, 45, 41);
   doc.setDrawColor(180, 170, 150);
