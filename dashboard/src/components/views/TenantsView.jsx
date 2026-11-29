@@ -16,12 +16,24 @@ export default function TenantsView({
   onCheckoutTenant,
   onSendWhatsAppReminder,
 }) {
-  const filteredTenants = tenants.filter(t =>
-    t.name.toLowerCase().includes(tenantSearch.toLowerCase()) ||
-    getRoomDisplayNumber(t.roomNumber).includes(tenantSearch) ||
-    getRoomLocation(t.roomNumber, roomByNumber).toLowerCase().includes(tenantSearch.toLowerCase()) ||
-    t.phone.includes(tenantSearch)
-  );
+  const getDueDay = (tenant) => {
+    const base = tenant?.dueDate || tenant?.entryDate;
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(base ?? ''));
+    return match ? parseInt(match[3], 10) : Infinity;
+  };
+
+  const filteredTenants = tenants
+    .filter(t =>
+      t.name.toLowerCase().includes(tenantSearch.toLowerCase()) ||
+      getRoomDisplayNumber(t.roomNumber).includes(tenantSearch) ||
+      getRoomLocation(t.roomNumber, roomByNumber).toLowerCase().includes(tenantSearch.toLowerCase()) ||
+      t.phone.includes(tenantSearch)
+    )
+    .sort((a, b) => {
+      const diff = getDueDay(a) - getDueDay(b);
+      if (diff !== 0) return diff;
+      return String(a.name || '').localeCompare(String(b.name || ''), 'id');
+    });
 
   return (
     <div className="space-y-6">

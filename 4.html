@@ -187,8 +187,11 @@
     .footer-bottom p { margin: 0; }
     .mobile-contact { display: none; }
     @media (max-width: 850px) {
+      .nav-links { gap: 18px; }
       .hero-inner { grid-template-columns: 1fr 220px; gap: 30px; }
       .property { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); }
+      .photo-carousel .photo-label { bottom: 48px; left: 14px; max-width: calc(100% - 28px); }
+      .carousel-dots { left: 50%; right: auto; transform: translateX(-50%); bottom: 14px; }
       .property-content { padding: 30px; }
       .property-bottom { align-items: flex-start; flex-direction: column; }
       .facility-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
