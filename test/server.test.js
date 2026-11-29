@@ -583,6 +583,10 @@ describe("static website server", () => {
   it("returns explicit errors for missing files and unsupported methods", async () => {
     const missingResponse = await fetch(`${baseUrl}/missing.html`);
     assert.equal(missingResponse.status, 404);
+    assert.match(missingResponse.headers.get("content-type"), /text\/html/);
+    const missingHtml = await missingResponse.text();
+    assert.match(missingHtml, /Halaman Tidak Ditemukan/);
+    assert.match(missingHtml, /url=\//);
 
     const methodResponse = await fetch(baseUrl, { method: "POST" });
     assert.equal(methodResponse.status, 405);

@@ -2673,6 +2673,70 @@ function sendError(response, statusCode, message, headers = {}) {
   response.end(message);
 }
 
+const NOT_FOUND_HTML = `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="5;url=/">
+  <title>Halaman Tidak Ditemukan | Kost Tiga A</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root { --paper:#f6f3eb; --ink:#242d29; --muted:#6d716a; --line:#e8e1d1; --blue-dark:#354c3f; --night:#1f3028; --acid:#d7d6a1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); }
+    .card { width: min(460px, 100%); padding: 32px 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 12px 36px rgba(36, 45, 41, 0.06); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .mark { display: grid; width: 34px; aspect-ratio: 1; place-items: center; border-radius: 10px; background: var(--acid); border: 1px solid #bca878; color: var(--night); font-size: 13px; font-weight: 800; transform: rotate(-4deg); }
+    .code { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #eeeadf; color: var(--blue-dark); font-size: 12px; font-weight: 800; letter-spacing: .06em; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.25; }
+    p { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .btn-primary { background: var(--blue-dark); color: #fff; }
+    .btn-primary:hover { background: var(--night); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="/"><span class="mark">3A</span><span>Kost Tiga A</span></a>
+    <div><span class="code">404</span></div>
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p>Maaf, halaman yang Anda tuju tidak tersedia atau telah dipindahkan. Anda akan diarahkan ke Beranda dalam 5 detik.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Kembali ke Beranda</a>
+    </div>
+  </main>
+</body>
+</html>`;
+
+function sendNotFound(request, response) {
+  const pathname = (request.url || "/").split("?")[0];
+  const ext = path.extname(pathname).toLowerCase();
+  const acceptsHtml = String(request.headers.accept || "").includes("text/html");
+  const isPageRequest = !pathname.startsWith("/api/") && (acceptsHtml || ext === "" || ext === ".html");
+
+  if (request.method === "GET" && isPageRequest) {
+    const body = Buffer.from(NOT_FOUND_HTML, "utf8");
+    response.writeHead(404, {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": body.length,
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+      "X-Content-Type-Options": "nosniff",
+    });
+    response.end(body);
+    return;
+  }
+
+  response.writeHead(404, {
+    "Content-Type": "text/plain; charset=utf-8",
+    "X-Content-Type-Options": "nosniff",
+  });
+  response.end(request.method === "HEAD" ? undefined : "Not Found");
+}
+
 function getByteRange(value, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(value);
   if (!match || size === 0 || (!match[1] && !match[2])) {
@@ -2741,7 +2805,7 @@ async function serveStaticFile(request, response, requestedPathOverride) {
 
   const contentType = contentTypes.get(path.extname(filePath).toLowerCase());
   if (!contentType) {
-    sendError(response, 404, "Not Found");
+    sendNotFound(request, response);
     return;
   }
 
@@ -2750,14 +2814,14 @@ async function serveStaticFile(request, response, requestedPathOverride) {
     fileInfo = await stat(filePath);
   } catch (error) {
     if (error.code === "ENOENT" || error.code === "ENOTDIR") {
-      sendError(response, 404, "Not Found");
+      sendNotFound(request, response);
       return;
     }
     throw error;
   }
 
   if (!fileInfo.isFile()) {
-    sendError(response, 404, "Not Found");
+    sendNotFound(request, response);
     return;
   }
 
