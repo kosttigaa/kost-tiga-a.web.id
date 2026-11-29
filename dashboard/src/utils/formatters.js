@@ -78,13 +78,6 @@ export const isTenantPaidForMonth = (tenant, monthKey, transactions = []) => {
   );
   if (hasIncomeTrx) return true;
 
-  // 3. Status dasar tenant adalah 'paid' pada bulan yang sama atau siklus sewa aktif
-  if (tenant.paymentStatus === 'paid') {
-    if (!tenant.dueDate || tenant.dueDate.startsWith(monthKey) || !tenant.lastPaidMonth) {
-      return true;
-    }
-  }
-
   return false;
 };
 
