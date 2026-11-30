@@ -2282,13 +2282,16 @@ async function handleDaftar(request, response, dataDir) {
     fullName,
     managerPhone,
     whatsappUrl,
-    pdfUrl: `/daftar/pdf/${pdfFilename}`,
     message: "Pendaftaran berhasil disimpan!",
   }));
 }
 
 
-async function handlePublicPdfDownload(request, response, dataDir) {
+async function handleProtectedPdfDownload(request, response, dataDir, auth, sessions) {
+  if (!isAdmin(request, auth, sessions)) {
+    rejectAdmin(response, auth);
+    return;
+  }
   if (request.method !== "GET" && request.method !== "HEAD") {
     sendError(response, 405, "Method Not Allowed", { Allow: "GET, HEAD" });
     return;
@@ -3044,7 +3047,7 @@ export function createServer({
     } else if (pathname === "/api/rooms") {
       handler = handleRooms(request, response, dataDir);
     } else if (pathname.startsWith("/daftar/pdf/")) {
-      handler = handlePublicPdfDownload(request, response, dataDir);
+      handler = handleProtectedPdfDownload(request, response, dataDir, adminAuth, adminSessions);
     } else if (pathname === "/daftar" || pathname === "/daftar/") {
       handler = handleDaftar(request, response, dataDir);
     } else if (pathname === "/formulir" || pathname === "/formulir/") {

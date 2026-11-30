@@ -182,7 +182,21 @@ api.get('/data', requireAuth, (req, res) => {
 api.post('/sync', requireAuth, (req, res) => {
   const { init = false, changes } = req.body ?? {};
   const isAdmin = req.session.role === 'admin';
-  if (init && !isAdmin) throw new HttpError(403, 'Hanya admin yang dapat menyiapkan data awal');
+  if (!isAdmin) {
+    if (init) throw new HttpError(403, 'Hanya admin yang dapat menyiapkan data awal');
+    if (!changes || typeof changes !== 'object' || Array.isArray(changes)) {
+      throw new HttpError(400, 'changes tidak valid');
+    }
+    const collections = Object.keys(changes);
+    if (collections.some((name) => name !== 'transactions')) {
+      throw new HttpError(403, 'Penjaga hanya dapat mencatat transaksi');
+    }
+    for (const change of Object.values(changes)) {
+      if (change?.remove?.length > 0) {
+        throw new HttpError(403, 'Penjaga tidak dapat menghapus transaksi');
+      }
+    }
+  }
   // Penjaga hanya boleh mencatat transaksi baru (misalnya pembayaran awal check-in).
   db.applyChanges(changes, { init: Boolean(init), transactionsInsertOnly: !isAdmin });
   res.json({ ok: true });

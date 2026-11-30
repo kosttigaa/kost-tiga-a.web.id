@@ -643,15 +643,10 @@ describe("static website server", () => {
     assert.equal(postJson.ok, true);
     assert.equal(postJson.managerPhone, "628990004926");
     assert.match(postJson.whatsappUrl, /wa\.me\/628990004926/);
-    assert.ok(postJson.pdfUrl);
 
-    // 4b. Test public PDF download by registrant
-    const publicPdfRes = await fetch(`${baseUrl}${postJson.pdfUrl}`);
-    assert.equal(publicPdfRes.status, 200);
-    assert.match(publicPdfRes.headers.get("content-type"), /application\/pdf/);
-    const pdfBytes = await publicPdfRes.arrayBuffer();
-    assert.ok(pdfBytes.byteLength > 1000);
-    assert.equal(Buffer.from(pdfBytes).subarray(0, 8).toString(), "%PDF-1.4");
+    // 4b. PDF pendaftaran berisi PII dan harus dilindungi
+    const publicPdfRes = await fetch(`${baseUrl}/daftar/pdf/${postJson.id}-bukti.pdf`);
+    assert.ok(publicPdfRes.status === 401 || publicPdfRes.status === 503);
 
     // 5. Upload protection
     const ktpFilename = `${postJson.id}-ktp.jpg`;
@@ -675,6 +670,12 @@ describe("static website server", () => {
       });
       assert.equal(authPdf.status, 200);
       assert.match(authPdf.headers.get("content-type"), /application\/pdf/);
+
+      const protectedPdf = await fetch(`${adminBaseUrl}/daftar/pdf/${pdfFilename}`, {
+        headers: { "X-Admin-Secret": "secret-key" },
+      });
+      assert.equal(protectedPdf.status, 200);
+      assert.match(protectedPdf.headers.get("content-type"), /application\/pdf/);
 
       // 7. Verify registrations CSV export
       const csvRes = await fetch(`${adminBaseUrl}/admin?data=registrations_csv`, {
