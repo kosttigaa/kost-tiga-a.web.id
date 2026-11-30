@@ -120,6 +120,7 @@
     .property-map { min-height: 260px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #e4e8ed; }
     .property-map iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; }
     .property-video { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); align-items: center; gap: 28px; padding: 26px; border-top: 1px solid var(--line); background: #fbf9ff; }
+    .property-video--multiple { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 220px)); }
     .property-video h3 { margin-bottom: 8px; font-family: Manrope, sans-serif; font-size: 20px; }
     .property-video p { max-width: 480px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
     .property-video iframe, .property-video video { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 16px; background: #201a32; }
@@ -227,6 +228,7 @@
       .carousel-next { right: 6px; }
       .property-content { padding: 25px 21px; }
       .property-video { grid-template-columns: 1fr; gap: 18px; padding: 22px 18px; }
+      .property-video--multiple { grid-template-columns: 1fr; }
       .property-video iframe, .property-video video { width: min(100%, 280px); justify-self: center; }
       .property-map-review { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
       .property-map { min-height: 240px; }
@@ -484,7 +486,7 @@
             </div>
           </div>
         </div>
-        <section class="property-video" aria-labelledby="athaya-video-title">
+        <section class="property-video property-video--multiple" aria-labelledby="athaya-video-title">
           <div>
             <h3 id="athaya-video-title">Lihat video Kost Putri: Athaya</h3>
             <p>Kenali suasana Kost Putri: Athaya lewat video berikut.</p>
@@ -493,6 +495,7 @@
             <source src="img/athaya%201.mp4" type="video/mp4">
             Browser Anda tidak mendukung pemutar video.
           </video>
+          <iframe src="https://www.youtube-nocookie.com/embed/cNSkzfIBBEY" title="Video YouTube Shorts Kost Putri: Athaya" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </section>
         <section class="property-map-review" aria-label="Rating Google dan peta Kost Putri: Athaya">
           <div class="review-summary">

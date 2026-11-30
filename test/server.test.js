@@ -47,6 +47,20 @@ describe("static website server", () => {
     }
   });
 
+  it("shows both Athaya videos in every page variant", async () => {
+    for (const variant of ["index.html", "2.html", "3.html", "4.html", "5.html", "6.html"]) {
+      for (const route of [`/${variant}`, "/"]) {
+        const response = await fetch(`${baseUrl}${route}`, { headers: { Cookie: `kost-variant=${variant}` } });
+        const html = await response.text();
+        const section = /<section class="property-video property-video--multiple" aria-labelledby="athaya-video-title">([\s\S]*?)<\/section>/.exec(html);
+        assert.ok(section, `${route} (${variant})`);
+        assert.match(section[1], /img\/athaya%201\.mp4/);
+        assert.match(section[1], /https:\/\/www\.youtube-nocookie\.com\/embed\/cNSkzfIBBEY/);
+        assert.match(response.headers.get("content-security-policy"), /frame-src[^;]*https:\/\/www\.youtube-nocookie\.com/);
+      }
+    }
+  });
+
   it("serves scripts and supports byte ranges for the room video", async () => {
     const scriptResponse = await fetch(`${baseUrl}/counter.js`);
     assert.equal(scriptResponse.status, 200);
