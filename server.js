@@ -1008,7 +1008,7 @@ function renderAdminPage({ title, content, showNavigation = true, showLogout = f
 ${showNavigation ? `<nav class="admin-nav" aria-label="Menu admin">${links}</nav>` : ""}
 ${content}
 <footer style="margin-top:40px;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted)">
-<p style="margin:0">Panel Pengelola Kost Tiga A · Terakhir diperbarui: <time datetime="2026-11-30T20:17:57+07:00">30 November 2026, 20:17:57 WIB</time></p>
+<p style="margin:0">Panel Pengelola Kost Tiga A · Terakhir diperbarui: <time datetime="2026-12-01T22:17:24+07:00">1 Desember 2026, 22:17:24 WIB</time></p>
 </footer>
 </main>
 </body>
@@ -1242,7 +1242,7 @@ form.login-form{display:flex;flex-direction:column;gap:16px}
       ${message ? `<p class="login-error" role="alert">${message}</p>` : ""}
       <button type="submit" class="login-btn">Masuk Dashboard</button>
     </form>
-    <p class="login-footer">Panel Pengelola Kost Tiga A<br>Terakhir diperbarui: <time datetime="2026-11-30T20:17:57+07:00">30 November 2026, 20:17:57 WIB</time></p>
+    <p class="login-footer">Panel Pengelola Kost Tiga A<br>Terakhir diperbarui: <time datetime="2026-12-01T22:17:24+07:00">1 Desember 2026, 22:17:24 WIB</time></p>
   </div>
 </div>
 </body>
@@ -2096,7 +2096,7 @@ h1{margin:0 0 10px;font-family:Manrope,sans-serif;font-size:clamp(26px,5vw,34px)
   </div>
 </div>
 <footer style="margin-top:40px;text-align:center;font-size:12px;color:var(--muted)">
-<p style="margin:0">Kost Tiga A · Terakhir diperbarui: <time datetime="2026-11-30T20:17:57+07:00">30 November 2026, 20:17:57 WIB</time></p>
+<p style="margin:0">Kost Tiga A · Terakhir diperbarui: <time datetime="2026-12-01T22:17:24+07:00">1 Desember 2026, 22:17:24 WIB</time></p>
 </footer>
 </main>
 <script>${daftarScript}</script>
