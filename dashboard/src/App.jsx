@@ -539,7 +539,10 @@ export default function App() {
 
   const handleDownloadReceiptPdf = async () => {
     if (!receiptTrx) return;
+    let mobilePdfWindow = null;
     try {
+      const openInBrowser = window.matchMedia('(pointer: coarse)').matches;
+      if (openInBrowser) mobilePdfWindow = window.open('', '_blank');
       const { downloadReceiptPdf } = await import('./receiptPdf');
       await downloadReceiptPdf({
         id: receiptTrx.id,
@@ -551,8 +554,11 @@ export default function App() {
           ['Untuk Sewa:', getRoomLocation(receiptTrx.roomNumber, roomByNumber)],
           ['Keterangan:', formatTransactionNote(receiptTrx, roomByNumber)],
         ],
+        openInBrowser,
+        previewWindow: mobilePdfWindow,
       });
     } catch {
+      mobilePdfWindow?.close();
       showToast('Gagal membuat PDF kuitansi.');
     }
   };

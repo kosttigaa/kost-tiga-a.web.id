@@ -97,7 +97,7 @@ export default function ReceiptModal({
             onClick={onDownloadPdf}
             className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
           >
-            <Download className="w-4 h-4" /> Simpan PDF
+            <Download className="w-4 h-4" /> Buka / Simpan PDF
           </button>
         </div>
       </div>
