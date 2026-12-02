@@ -1,7 +1,6 @@
 import { LOGO_3A_BASE64 } from './constants/logo.js';
-import { openPdfBlob } from './utils/pdfDelivery.js';
 
-export const downloadReceiptPdf = async ({ id, rows, amount, openInBrowser = false, previewWindow }) => {
+export const createReceiptPdf = async ({ rows, amount }) => {
   // jsPDF dimuat saat dibutuhkan agar bundel awal tetap kecil.
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: [110, 150] });
@@ -115,10 +114,5 @@ export const downloadReceiptPdf = async ({ id, rows, amount, openInBrowser = fal
   doc.line(75, y - 4, right, y - 4);
   doc.text('Kost Tiga A', right, y, { align: 'right' });
 
-  if (openInBrowser) {
-    openPdfBlob(doc.output('blob'), previewWindow);
-    return;
-  }
-
-  doc.save(`kuitansi-${id}.pdf`);
+  return doc.output('blob');
 };

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Printer, Download } from 'lucide-react';
 import Logo3A from '../common/Logo3A';
 import { formatDate, formatRupiah, getRoomLocation, formatTransactionNote } from '../../utils/formatters';
@@ -6,9 +7,42 @@ export default function ReceiptModal({
   receiptTrx,
   roomByNumber,
   onClose,
-  onDownloadPdf,
 }) {
-  if (!receiptTrx) return null;
+  const [pdf, setPdf] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    let url;
+    const preparePdf = async () => {
+      try {
+        const { createReceiptPdf } = await import('../../receiptPdf');
+        const blob = await createReceiptPdf({
+          amount: formatRupiah(receiptTrx.amount),
+          rows: [
+            ['No. Kuitansi:', receiptTrx.id],
+            ['Tanggal Pembayaran:', formatDate(receiptTrx.date)],
+            ['Diterima dari:', receiptTrx.tenantName],
+            ['Untuk Sewa:', getRoomLocation(receiptTrx.roomNumber, roomByNumber)],
+            ['Keterangan:', formatTransactionNote(receiptTrx, roomByNumber)],
+          ],
+        });
+        if (cancelled) return;
+        url = URL.createObjectURL(blob);
+        setPdf({ url, receiptTrx, roomByNumber });
+      } catch (error) {
+        console.error('Gagal membuat PDF kuitansi:', error);
+        if (!cancelled) setPdf({ error: true, receiptTrx, roomByNumber });
+      }
+    };
+    preparePdf();
+    return () => {
+      cancelled = true;
+      if (url) window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    };
+  }, [receiptTrx, roomByNumber, attempt]);
+
+  const currentPdf = pdf?.receiptTrx === receiptTrx && pdf?.roomByNumber === roomByNumber ? pdf : null;
 
   return (
     <div
@@ -92,14 +126,29 @@ export default function ReceiptModal({
           >
             <Printer className="w-4 h-4" /> Cetak
           </button>
-          <button
-            type="button"
-            onClick={onDownloadPdf}
-            className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
-          >
-            <Download className="w-4 h-4" /> Buka / Simpan PDF
-          </button>
+          {currentPdf?.url ? (
+            <a
+              href={currentPdf.url}
+              download={`kuitansi-${receiptTrx.id}.pdf`}
+              className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
+            >
+              <Download className="w-4 h-4" /> Simpan PDF
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled={!currentPdf?.error}
+              onClick={() => {
+                setPdf(null);
+                setAttempt((value) => value + 1);
+              }}
+              className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center disabled:opacity-60 disabled:cursor-wait"
+            >
+              <Download className="w-4 h-4" /> {currentPdf?.error ? 'Coba lagi' : 'Menyiapkan PDF...'}
+            </button>
+          )}
         </div>
+        {currentPdf?.error && <p role="alert" className="mt-2 text-right text-xs text-red-700 print:hidden">Gagal membuat PDF kuitansi. Silakan coba lagi.</p>}
       </div>
     </div>
   );

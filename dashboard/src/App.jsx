@@ -12,7 +12,6 @@ import {
   formatDate,
   getRoomLabel,
   getRoomLocation,
-  formatTransactionNote,
   getNextTransactionId,
   computeDueDateForMonth,
   isTenantPaidForMonth,
@@ -537,32 +536,6 @@ export default function App() {
     showToast('Transaksi berhasil dihapus!');
   };
 
-  const handleDownloadReceiptPdf = async () => {
-    if (!receiptTrx) return;
-    let mobilePdfWindow = null;
-    try {
-      const openInBrowser = window.matchMedia('(pointer: coarse)').matches;
-      if (openInBrowser) mobilePdfWindow = window.open('', '_blank');
-      const { downloadReceiptPdf } = await import('./receiptPdf');
-      await downloadReceiptPdf({
-        id: receiptTrx.id,
-        amount: formatRupiah(receiptTrx.amount),
-        rows: [
-          ['No. Kuitansi:', receiptTrx.id],
-          ['Tanggal Pembayaran:', formatDate(receiptTrx.date)],
-          ['Diterima dari:', receiptTrx.tenantName],
-          ['Untuk Sewa:', getRoomLocation(receiptTrx.roomNumber, roomByNumber)],
-          ['Keterangan:', formatTransactionNote(receiptTrx, roomByNumber)],
-        ],
-        openInBrowser,
-        previewWindow: mobilePdfWindow,
-      });
-    } catch {
-      mobilePdfWindow?.close();
-      showToast('Gagal membuat PDF kuitansi.');
-    }
-  };
-
   // Complaint Actions
   const handleSaveComplaint = (compData) => {
     const newC = {
@@ -830,12 +803,14 @@ export default function App() {
         onSave={handleSaveComplaint}
       />
 
-      <ReceiptModal
-        receiptTrx={receiptTrx}
-        roomByNumber={roomByNumber}
-        onClose={() => setReceiptTrx(null)}
-        onDownloadPdf={handleDownloadReceiptPdf}
-      />
+      {receiptTrx && (
+        <ReceiptModal
+          key={receiptTrx.id}
+          receiptTrx={receiptTrx}
+          roomByNumber={roomByNumber}
+          onClose={() => setReceiptTrx(null)}
+        />
+      )}
     </div>
   );
 }

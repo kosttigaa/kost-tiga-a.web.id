@@ -1,47 +1,21 @@
 import assert from "node:assert/strict";
-import { afterEach, it } from "node:test";
-import { openPdfBlob } from "../dashboard/src/utils/pdfDelivery.js";
+import { it } from "node:test";
+import { createReceiptPdf } from "../dashboard/src/receiptPdf.js";
 
-const originalWindow = globalThis.window;
-const createdUrls = [];
-
-afterEach(() => {
-  for (const url of createdUrls.splice(0)) URL.revokeObjectURL(url);
-  if (originalWindow === undefined) delete globalThis.window;
-  else globalThis.window = originalWindow;
-});
-
-const prepareBrowserMock = () => {
-  const scheduled = [];
-  const assigned = [];
-  globalThis.window = {
-    location: { assign: (url) => assigned.push(url) },
-    setTimeout: (callback, delay) => scheduled.push({ callback, delay }),
-  };
-  return { assigned, scheduled };
-};
-
-it("opens the generated PDF in the mobile preview window", async () => {
-  const { assigned, scheduled } = prepareBrowserMock();
-  const openedUrls = [];
-  openPdfBlob(new Blob(["%PDF-1.4"], { type: "application/pdf" }), {
-    closed: false,
-    location: { replace: (url) => openedUrls.push(url) },
+it("generates a downloadable PDF containing the receipt details", async () => {
+  const blob = await createReceiptPdf({
+    rows: [
+      ["No. Kuitansi:", "TRX-001"],
+      ["Diterima dari:", "Contoh Penghuni"],
+    ],
+    amount: "Rp900.000",
   });
 
-  assert.equal(assigned.length, 0);
-  assert.equal(openedUrls.length, 1);
-  assert.match(openedUrls[0], /^blob:/);
-  createdUrls.push(openedUrls[0]);
-  assert.equal(scheduled[0].delay, 300_000);
-});
-
-it("opens the PDF in the current tab if the mobile preview window was blocked", async () => {
-  const { assigned, scheduled } = prepareBrowserMock();
-  openPdfBlob(new Blob(["%PDF-1.4"], { type: "application/pdf" }), null);
-
-  assert.equal(assigned.length, 1);
-  assert.match(assigned[0], /^blob:/);
-  createdUrls.push(assigned[0]);
-  assert.equal(scheduled[0].delay, 300_000);
+  assert.equal(blob.type, "application/pdf");
+  const pdf = Buffer.from(await blob.arrayBuffer());
+  assert.ok(pdf.length > 1000);
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  assert.match(pdf.toString("latin1"), /TRX-001/);
+  assert.match(pdf.toString("latin1"), /Contoh Penghuni/);
+  assert.match(pdf.toString("latin1"), /Rp900\.000/);
 });
