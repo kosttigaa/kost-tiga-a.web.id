@@ -10,6 +10,7 @@ import {
 import {
   formatRupiah,
   formatDate,
+  formatWhatsAppReminder,
   getRoomLabel,
   getRoomLocation,
   getNextTransactionId,
@@ -459,10 +460,7 @@ export default function App() {
   };
 
   const handleSendWhatsAppReminder = (tenant, dueDateOverride = null) => {
-    const room = roomByNumber.get(String(tenant.roomNumber));
-    const nominal = room ? formatRupiah(room.price) : 'Rp 0';
-    const targetDue = dueDateOverride || tenant.dueDate;
-    const msg = `Halo Kak ${tenant.name},\n\nSalam dari Manajemen Kost Tiga A. Kami ingin menginfokan bahwa sewa ${getRoomLocation(tenant.roomNumber, roomByNumber)} jatuh tempo pada *${formatDate(targetDue)}* sebesar *${nominal}*.\n\nMohon konfirmasi pembayaran jika sudah ditransfer ya. Terima kasih! 🙏`;
+    const msg = formatWhatsAppReminder(tenant, roomByNumber, dueDateOverride);
     let phone = tenant.phone.replace(/[^0-9]/g, '');
     if (phone.startsWith('0')) phone = '62' + phone.substring(1);
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');

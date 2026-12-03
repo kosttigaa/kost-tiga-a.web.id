@@ -1,4 +1,4 @@
-import { LOCATION_NAMES } from '../constants/kost';
+import { LOCATION_NAMES } from '../constants/kost.js';
 
 export const formatRupiah = (number) => {
   return new Intl.NumberFormat('id-ID', {
@@ -32,6 +32,13 @@ export const getRoomLocation = (roomNumber, roomsByNumber) => {
   const room = roomsByNumber.get(String(roomNumber));
   if (!room) return `Kamar ${getRoomDisplayNumber(roomNumber)}`;
   return getRoomLabel(room);
+};
+
+export const formatWhatsAppReminder = (tenant, roomsByNumber, dueDateOverride = null) => {
+  const room = roomsByNumber.get(String(tenant.roomNumber));
+  const nominal = room ? formatRupiah(room.price) : 'Rp 0';
+  const targetDue = dueDateOverride || tenant.dueDate;
+  return `Assalamu'alaikum wr wb\nKami ingin menginfokan bahwa sewa ${getRoomLocation(tenant.roomNumber, roomsByNumber)} jatuh tempo pada ${formatDate(targetDue)} sebesar ${nominal}\n\nMohon konfirmasi pembayaran jika sudah ditransfer ya. Terima kasih! 🙏`;
 };
 
 export const formatTransactionNote = (trx, roomsByNumber) => {
