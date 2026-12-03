@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Printer, Download } from 'lucide-react';
 import Logo3A from '../common/Logo3A';
 import { formatDate, formatRupiah, getRoomLocation, formatTransactionNote } from '../../utils/formatters';
+import { printReceipt, saveNativeReceipt } from '../../utils/receiptActions';
 
 export default function ReceiptModal({
   receiptTrx,
@@ -10,6 +11,9 @@ export default function ReceiptModal({
 }) {
   const [pdf, setPdf] = useState(null);
   const [attempt, setAttempt] = useState(0);
+  const [actionError, setActionError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const isNative = window.Capacitor?.isNativePlatform?.() === true;
 
   useEffect(() => {
     let cancelled = false;
@@ -29,7 +33,7 @@ export default function ReceiptModal({
         });
         if (cancelled) return;
         url = URL.createObjectURL(blob);
-        setPdf({ url, receiptTrx, roomByNumber });
+        setPdf({ blob, url, receiptTrx, roomByNumber });
       } catch (error) {
         console.error('Gagal membuat PDF kuitansi:', error);
         if (!cancelled) setPdf({ error: true, receiptTrx, roomByNumber });
@@ -44,6 +48,25 @@ export default function ReceiptModal({
 
   const currentPdf = pdf?.receiptTrx === receiptTrx && pdf?.roomByNumber === roomByNumber ? pdf : null;
 
+  const handleAction = async (action) => {
+    setActionError('');
+    try {
+      await action();
+    } catch (error) {
+      console.error('Gagal memproses kuitansi:', error);
+      setActionError(error.message || 'Gagal memproses kuitansi. Silakan coba lagi.');
+    }
+  };
+
+  const handleSave = () => handleAction(async () => {
+    setSaving(true);
+    try {
+      await saveNativeReceipt(currentPdf.blob, `kuitansi-${receiptTrx.id}.pdf`);
+    } finally {
+      setSaving(false);
+    }
+  });
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 print:p-0 print:bg-transparent print:static"
@@ -51,7 +74,8 @@ export default function ReceiptModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden p-4 sm:p-6 border border-slate-200 print:border-none print:shadow-none print:p-0 print:max-w-none max-h-[94vh] overflow-y-auto">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-4 sm:p-6 border border-slate-200 print:border-none print:shadow-none print:p-0 print:max-w-none max-h-[94vh] print:max-h-none flex flex-col">
+        <div className="overflow-y-auto min-h-0 print:overflow-visible">
         <div id="receipt-area" className="relative border-2 border-dashed border-[#bca878] p-6 rounded-2xl bg-[#fffdf8]">
           <div className="text-center pb-4 border-b border-dashed border-slate-300">
             <div className="flex justify-center mb-2">
@@ -110,8 +134,9 @@ export default function ReceiptModal({
             </span>
           </div>
         </div>
+        </div>
 
-        <div className="mt-4 sm:mt-5 flex flex-wrap gap-2 justify-end print:hidden">
+        <div className="mt-4 sm:mt-5 flex flex-wrap gap-2 justify-end shrink-0 print:hidden">
           <button
             type="button"
             onClick={onClose}
@@ -121,12 +146,21 @@ export default function ReceiptModal({
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => handleAction(() => printReceipt())}
             className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-[#354c3f] hover:bg-[#1f3028] text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
           >
             <Printer className="w-4 h-4" /> Cetak
           </button>
-          {currentPdf?.url ? (
+          {currentPdf?.url && isNative ? (
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={saving}
+              className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center disabled:opacity-60"
+            >
+              <Download className="w-4 h-4" /> {saving ? 'Menyimpan...' : 'Simpan PDF'}
+            </button>
+          ) : currentPdf?.url ? (
             <a
               href={currentPdf.url}
               download={`kuitansi-${receiptTrx.id}.pdf`}
@@ -149,6 +183,7 @@ export default function ReceiptModal({
           )}
         </div>
         {currentPdf?.error && <p role="alert" className="mt-2 text-right text-xs text-red-700 print:hidden">Gagal membuat PDF kuitansi. Silakan coba lagi.</p>}
+        {actionError && <p role="alert" className="mt-2 text-right text-xs text-red-700 print:hidden">{actionError}</p>}
       </div>
     </div>
   );

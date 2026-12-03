@@ -14,6 +14,12 @@ Buka alamat yang ditampilkan di terminal (secara default `http://localhost:3000`
 
 Untuk menguji perubahan dashboard tanpa mengubah `main`, jalankan server lokal dari branch fitur. Di PowerShell, atur `HOST=127.0.0.1`, `ADMIN_USER`, dan `ADMIN_PASSWORD` sebelum `npm start`; ketiga halaman admin akan meminta login yang sama.
 
+## Aplikasi Android dashboard
+
+Aplikasi Android memuat dashboard dari website produksi. Fungsi **Simpan PDF** dan **Cetak** kuitansi memerlukan APK versi 1.0.2 atau lebih baru dan dashboard yang sudah diperbarui. Simpan PDF menggunakan pemilih lokasi Android; Cetak membuka layanan cetak Android. APK versi lama harus diperbarui dengan APK yang ditandatangani menggunakan kunci yang sama.
+
+Untuk membangun APK debug, siapkan JDK 21 dan Android SDK, jalankan `npm ci` dan `npm run cap:sync` di folder `mobile`, lalu `gradlew.bat assembleDebug` di `mobile/android`. Workflow GitHub Actions `Build Android APK` juga menghasilkan artefak APK debug.
+
 ## Statistik klik WhatsApp
 
 Setiap klik tombol WhatsApp dicatat oleh [wa-track.js](./wa-track.js) ke `POST /api/click`, lalu disimpan di `clicks.jsonl` pada folder `DATA_DIR` (default `./data`). Yang dicatat hanya waktu, kost tujuan, varian halaman, dan posisi tombol. IP dan identitas pengunjung tidak disimpan. Tautan `wa.me` tetap berfungsi walau server Node mati.
