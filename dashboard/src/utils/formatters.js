@@ -38,7 +38,7 @@ export const formatWhatsAppReminder = (tenant, roomsByNumber, dueDateOverride = 
   const room = roomsByNumber.get(String(tenant.roomNumber));
   const nominal = room ? formatRupiah(room.price) : 'Rp 0';
   const targetDue = dueDateOverride || tenant.dueDate;
-  return `Assalamu'alaikum wr wb\nKami ingin menginfokan bahwa sewa ${getRoomLocation(tenant.roomNumber, roomsByNumber)} jatuh tempo pada ${formatDate(targetDue)} sebesar ${nominal}\n\nMohon konfirmasi pembayaran jika sudah ditransfer ya. Terima kasih! 🙏`;
+  return `Assalamu'alaikum wr wb\nKami ingin menginfokan bahwa sewa ${getRoomLocation(tenant.roomNumber, roomsByNumber)} jatuh tempo pada ${formatDate(targetDue)} sebesar ${nominal}\n\nQRIS pembayaran: https://kost-tiga-a.web.id/img/QrisStatisAthaya%20Alya%20Andayani.png\n\nMohon konfirmasi pembayaran jika sudah ditransfer ya. Terima kasih! 🙏`;
 };
 
 export const formatTransactionNote = (trx, roomsByNumber) => {

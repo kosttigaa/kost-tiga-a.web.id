@@ -74,6 +74,14 @@ describe("static website server", () => {
     assert.equal((await videoResponse.arrayBuffer()).byteLength, 3);
   });
 
+  it("serves the QRIS image linked in payment reminders", async () => {
+    const response = await fetch(`${baseUrl}/img/QrisStatisAthaya%20Alya%20Andayani.png`);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type"), /image\/png/);
+    const expected = await readFile(new URL("../img/QrisStatisAthaya%20Alya%20Andayani.png", import.meta.url));
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
+  });
+
   it("does not expose server files or paths outside the site", async () => {
     for (const route of [
       "/server.js",
