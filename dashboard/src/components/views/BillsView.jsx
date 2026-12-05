@@ -273,19 +273,19 @@ export default function BillsView({
 
       {/* Periode Bulan Berjalan Control Bar */}
       <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-start min-w-0">
           <button
             type="button"
             onClick={handlePrevMonth}
-            className="p-2 border border-[#e8e1d1] rounded-xl hover:bg-[#eeeadf] text-[#3c4540] transition cursor-pointer"
+            className="p-2 border border-[#e8e1d1] rounded-xl hover:bg-[#eeeadf] text-[#3c4540] transition cursor-pointer shrink-0"
             title="Bulan Sebelumnya"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
 
-          <div className="text-center sm:text-left">
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-extrabold text-[#242d29] font-heading">
+          <div className="text-center sm:text-left min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
+              <span className="text-base sm:text-lg font-extrabold text-[#242d29] font-heading">
                 {MONTH_NAMES[activeMonth]} {activeYear}
               </span>
               {isCurrentMonth ? (
@@ -298,7 +298,7 @@ export default function BillsView({
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#6d716a]">
+            <p className="text-xs text-[#6d716a] mt-0.5">
               Urutan otomatis ascending per due date (tanggal 1 s/d {new Date(activeYear, activeMonth + 1, 0).getDate()})
             </p>
           </div>
@@ -306,7 +306,7 @@ export default function BillsView({
           <button
             type="button"
             onClick={handleNextMonth}
-            className="p-2 border border-[#e8e1d1] rounded-xl hover:bg-[#eeeadf] text-[#3c4540] transition cursor-pointer"
+            className="p-2 border border-[#e8e1d1] rounded-xl hover:bg-[#eeeadf] text-[#3c4540] transition cursor-pointer shrink-0"
             title="Bulan Berikutnya"
           >
             <ChevronRight className="w-5 h-5" />
@@ -549,12 +549,12 @@ export default function BillsView({
 
               {/* Status Select & Action Buttons */}
               <div className="pt-1 flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-medium text-slate-500">Status:</span>
                   <select
                     value={effectiveStatus}
                     onChange={(e) => onUpdatePaymentStatus(tenant.id, e.target.value, activeMonthKey)}
-                    className={`px-2.5 py-1 text-xs rounded-lg font-bold border cursor-pointer focus:outline-none transition ${
+                    className={`min-w-0 max-w-full px-2.5 py-1 text-xs rounded-lg font-bold border cursor-pointer focus:outline-none transition ${
                       effectiveStatus === 'paid'
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                         : effectiveStatus === 'overdue'
