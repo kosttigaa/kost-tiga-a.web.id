@@ -1,9 +1,10 @@
-import { Plus, Search, Send, Edit, LogOut } from 'lucide-react';
+import { Plus, Search, Send, Edit, LogOut, Wifi } from 'lucide-react';
 import {
   formatRupiah,
   formatDate,
   getRoomDisplayNumber,
   getRoomLocation,
+  getTenantHotspotCode,
 } from '../../utils/formatters';
 
 export default function TenantsView({
@@ -27,7 +28,8 @@ export default function TenantsView({
       t.name.toLowerCase().includes(tenantSearch.toLowerCase()) ||
       getRoomDisplayNumber(t.roomNumber).includes(tenantSearch) ||
       getRoomLocation(t.roomNumber, roomByNumber).toLowerCase().includes(tenantSearch.toLowerCase()) ||
-      t.phone.includes(tenantSearch)
+      t.phone.includes(tenantSearch) ||
+      (getTenantHotspotCode(t, roomByNumber) || '').includes(tenantSearch)
     )
     .sort((a, b) => {
       const diff = getDueDay(a) - getDueDay(b);
@@ -128,6 +130,15 @@ export default function TenantsView({
                     <span className="font-medium text-slate-700">{formatRupiah(tenant.deposit)}</span>
                   </div>
                 )}
+                {getTenantHotspotCode(tenant, roomByNumber) && (
+                  <div className="flex justify-between items-center pt-0.5">
+                    <span className="text-[11px] text-slate-400">Wi-Fi Hotspot:</span>
+                    <span className="font-mono font-bold text-[11px] text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded border border-teal-200 inline-flex items-center gap-1">
+                      <Wifi className="w-3 h-3 text-teal-600" />
+                      {getTenantHotspotCode(tenant, roomByNumber)}
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-3 gap-2 pt-1">
@@ -201,6 +212,13 @@ export default function TenantsView({
                           <p className="font-semibold text-slate-900">{tenant.name}</p>
                           <p className="text-xs text-slate-500">{getRoomLocation(tenant.roomNumber, roomByNumber)}</p>
                           <p className="text-xs text-slate-500">Deposit: {formatRupiah(tenant.deposit || 0)}</p>
+                          {getTenantHotspotCode(tenant, roomByNumber) && (
+                            <p className="text-xs text-teal-700 font-medium mt-0.5 inline-flex items-center gap-1">
+                              <Wifi className="w-3 h-3" />
+                              <span>Wi-Fi:</span>
+                              <span className="font-mono font-semibold">{getTenantHotspotCode(tenant, roomByNumber)}</span>
+                            </p>
+                          )}
                         </div>
                       </div>
                     </td>

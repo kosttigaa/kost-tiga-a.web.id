@@ -1,6 +1,14 @@
 import { useState, useMemo } from 'react';
+import { Wifi } from 'lucide-react';
 import Modal from '../common/Modal';
-import { formatRupiah, getRoomLocation, getRoomTypeLabel } from '../../utils/formatters';
+import {
+  formatRupiah,
+  generateHotspotCode,
+  getHotspotLocationId,
+  getRoomLocation,
+  getRoomTypeLabel,
+  HOTSPOT_PROFILES,
+} from '../../utils/formatters';
 
 export default function TenantModal({
   isOpen,
@@ -41,6 +49,8 @@ export default function TenantModal({
   }, [selectedRoomNumber, roomByNumber, availableRooms]);
 
   const [firstPayment, setFirstPayment] = useState(() => selectedRoomObj?.price || 1200000);
+  const defaultEntryDate = editingTenant?.entryDate || new Date().toISOString().split('T')[0];
+  const [entryDateVal, setEntryDateVal] = useState(defaultEntryDate);
 
   if (!isOpen) return null;
 
@@ -53,12 +63,16 @@ export default function TenantModal({
     }
   };
 
-  const defaultEntryDate = editingTenant?.entryDate || new Date().toISOString().split('T')[0];
   const defaultDueDate = editingTenant?.dueDate || (() => {
     const d = new Date(defaultEntryDate);
     d.setMonth(d.getMonth() + 1);
     return d.toISOString().split('T')[0];
   })();
+
+  const hotspotLocationId = getHotspotLocationId(selectedRoomNumber, roomByNumber);
+  const hotspotMeta = hotspotLocationId ? HOTSPOT_PROFILES[hotspotLocationId] : null;
+  const willCreateHotspot = Boolean(hotspotMeta) && (!isEditing || String(selectedRoomNumber) !== String(editingTenant?.roomNumber));
+  const hotspotPreview = willCreateHotspot ? generateHotspotCode(selectedRoomNumber, entryDateVal) : null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -188,7 +202,8 @@ export default function TenantModal({
               type="date"
               required
               name="entryDate"
-              defaultValue={defaultEntryDate}
+              value={entryDateVal}
+              onChange={(e) => setEntryDateVal(e.target.value)}
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
             />
           </div>
@@ -227,6 +242,22 @@ export default function TenantModal({
             />
           </div>
         </div>
+
+        {hotspotPreview && hotspotMeta && (
+          <div className="p-3 bg-teal-50/80 border border-teal-200 rounded-xl flex items-start gap-2.5">
+            <Wifi className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
+            <div className="text-xs text-teal-950">
+              <p className="font-bold">Otomasi Hotspot Wi-Fi {hotspotMeta.label}</p>
+              <p className="text-[11px] text-teal-800 mt-0.5">
+                Saat disimpan, user hotspot MikroTik otomatis dibuat dengan Username &amp; Password:{' '}
+                <span className="font-mono font-bold px-1.5 py-0.5 rounded bg-white border border-teal-200 text-teal-950">
+                  {hotspotPreview}
+                </span>{' '}
+                (Profile: <span className="font-semibold">{hotspotMeta.profile}</span>).
+              </p>
+            </div>
+          </div>
+        )}
 
         {!isEditing && (
           <div className="p-3 bg-blue-50/70 border border-blue-100 rounded-xl">

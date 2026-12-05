@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
   ROLE_TABS,
   IDLE_TIMEOUT_MS,
@@ -11,10 +11,12 @@ import {
   formatRupiah,
   formatDate,
   formatWhatsAppReminder,
+  generateHotspotCode,
   getRoomLabel,
   getRoomLocation,
   getNextTransactionId,
   computeDueDateForMonth,
+  isHotspotRoom,
   isTenantPaidForMonth,
 } from './utils/formatters';
 import { migrateRoomLocations, readLocalData } from './utils/migration';
@@ -127,9 +129,16 @@ export default function App() {
 
   // Toast
   const [toastMsg, setToastMsg] = useState(null);
-  const showToast = useCallback((msg) => {
+  const [toastVariant, setToastVariant] = useState('success');
+  const toastTimerRef = useRef(null);
+  const showToast = useCallback((msg, { variant = 'success', duration = 3500 } = {}) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToastVariant(variant);
     setToastMsg(msg);
-    setTimeout(() => setToastMsg(null), 3000);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMsg(null);
+      toastTimerRef.current = null;
+    }, duration);
   }, []);
 
   const clearSession = useCallback((reason = '') => {
@@ -224,9 +233,36 @@ export default function App() {
     let retryTimer;
     pushChainRef.current = pushChainRef.current
       .then(() => pushChanges(changes))
-      .then(() => {
+      .then((result) => {
         inFlightRef.current -= 1;
         if (inFlightRef.current === 0) setSyncState('saved');
+
+        if (Array.isArray(result?.hotspot) && result.hotspot.length > 0) {
+          const failed = result.hotspot.find(item => !item.ok);
+          if (failed) {
+            const locName = failed.locationLabel || 'Kost';
+            showToast(
+              `Data tersimpan, namun gagal ${failed.action === 'create' ? 'membuat' : 'menghapus'} Hotspot ${locName} (${failed.username}): ${failed.error}`,
+              { variant: 'warning', duration: 6000 },
+            );
+          } else {
+            const created = result.hotspot.find(item => item.action === 'create');
+            const deleted = result.hotspot.find(item => item.action === 'delete' && !item.notFound);
+            if (created) {
+              const locName = created.locationLabel || 'Kost';
+              showToast(
+                `✓ Hotspot ${locName} aktif — User & Password Wi-Fi: ${created.username}`,
+                { duration: 5500 },
+              );
+            } else if (deleted) {
+              const locName = deleted.locationLabel || 'Kost';
+              showToast(
+                `✓ User Hotspot ${locName} (${deleted.username}) berhasil dihapus dari MikroTik.`,
+                { duration: 4500 },
+              );
+            }
+          }
+        }
       })
       .catch((err) => {
         inFlightRef.current -= 1;
@@ -243,7 +279,7 @@ export default function App() {
       });
 
     return () => clearTimeout(retryTimer);
-  }, [rooms, tenants, transactions, complaints, registrations, dataStatus, retryTick, clearSession]);
+  }, [rooms, tenants, transactions, complaints, registrations, dataStatus, retryTick, clearSession, showToast]);
 
   // Polling perubahan dari server
   useEffect(() => {
@@ -390,8 +426,21 @@ export default function App() {
     const targetRoomNumber = String(formData.roomNumber || '');
 
     if (isEdit) {
-      setTenants(prev => prev.map(t => t.id === formData.id ? { ...t, ...formData, roomNumber: targetRoomNumber } : t));
-      if (String(targetRoomNumber) !== String(editingTenant?.roomNumber)) {
+      const roomChanged = String(targetRoomNumber) !== String(editingTenant?.roomNumber);
+      setTenants(prev => prev.map(t => {
+        if (t.id !== formData.id) return t;
+        const merged = { ...t, ...formData, roomNumber: targetRoomNumber };
+        if (roomChanged) {
+          if (isHotspotRoom(targetRoomNumber, roomByNumber)) {
+            const nextHotspot = generateHotspotCode(targetRoomNumber, formData.entryDate);
+            if (nextHotspot) merged.hotspotUser = nextHotspot;
+          } else {
+            delete merged.hotspotUser;
+          }
+        }
+        return merged;
+      }));
+      if (roomChanged) {
         setRooms(prev => prev.map(r => {
           if (r.tenantId === formData.id || String(r.number) === String(editingTenant?.roomNumber)) {
             return { ...r, status: 'available', tenantId: null };
@@ -405,6 +454,9 @@ export default function App() {
       showToast('Data penghuni diperbarui!');
     } else {
       const newId = 'T-' + Date.now().toString().slice(-4);
+      const hotspotCode = isHotspotRoom(targetRoomNumber, roomByNumber)
+        ? generateHotspotCode(targetRoomNumber, formData.entryDate)
+        : null;
       const newTenant = {
         id: newId,
         name: formData.name,
@@ -416,6 +468,7 @@ export default function App() {
         paymentStatus: formData.paymentStatus,
         deposit: Number(formData.deposit || 0),
         emergencyContact: formData.emergencyContact || '',
+        ...(hotspotCode ? { hotspotUser: hotspotCode } : {}),
       };
       setTenants(prev => [...prev, newTenant]);
       setRooms(prev => prev.map(r => String(r.number) === targetRoomNumber
@@ -616,8 +669,12 @@ export default function App() {
   return (
     <div className="min-h-screen text-slate-800">
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-in fade-in slide-in-from-bottom-2 max-w-md">
+          {toastVariant === 'warning' ? (
+            <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
+          ) : (
+            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+          )}
           <span className="text-sm font-medium">{toastMsg}</span>
         </div>
       )}

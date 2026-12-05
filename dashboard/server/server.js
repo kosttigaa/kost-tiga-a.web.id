@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { COLLECTIONS, HttpError, openDatabase } from './db.js';
+import { createHotspotManager, prepareHotspotTasks } from './hotspot.js';
 import { buildXlsx } from './xlsx.js';
 
 const serverDir = import.meta.dirname;
@@ -31,6 +32,7 @@ if (!sessionSecret) {
 }
 
 const db = openDatabase(DB_PATH);
+const hotspotManager = createHotspotManager();
 
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest();
 const safeEqual = (a, b) => crypto.timingSafeEqual(sha256(String(a)), sha256(String(b)));
@@ -179,7 +181,7 @@ api.get('/data', requireAuth, (req, res) => {
   res.json(db.readAll({ includeTransactions: req.session.role === 'admin' }));
 });
 
-api.post('/sync', requireAuth, (req, res) => {
+api.post('/sync', requireAuth, async (req, res) => {
   const { init = false, changes } = req.body ?? {};
   const isAdmin = req.session.role === 'admin';
   if (!isAdmin) {
@@ -197,9 +199,22 @@ api.post('/sync', requireAuth, (req, res) => {
       }
     }
   }
+
+  const currentData = !init && changes?.tenants && db.isInitialized()
+    ? db.readAll({ includeTransactions: false })
+    : null;
+  const hotspotTasks = currentData
+    ? prepareHotspotTasks(changes, currentData, { init: Boolean(init) })
+    : [];
+
   // Penjaga hanya boleh mencatat transaksi baru (misalnya pembayaran awal check-in).
   db.applyChanges(changes, { init: Boolean(init), transactionsInsertOnly: !isAdmin });
-  res.json({ ok: true });
+
+  const hotspot = hotspotTasks.length > 0
+    ? await hotspotManager.executeTasks(hotspotTasks)
+    : [];
+
+  res.json(hotspot.length > 0 ? { ok: true, hotspot } : { ok: true });
 });
 
 api.get('/export/database', requireAuth, requireAdmin, (_req, res) => {

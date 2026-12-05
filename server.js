@@ -411,7 +411,7 @@ async function saveRegistration(dataDir, entry) {
 
     // Simpan ke database SQLite kost.db
     try {
-      const dbPath = path.join(publicRoot, "dashboard", "server", "data", "kost.db");
+      const dbPath = process.env.DB_PATH || path.join(publicRoot, "dashboard", "server", "data", "kost.db");
       if (existsSync(dbPath)) {
         const db = new DatabaseSync(dbPath);
         db.exec(`
@@ -2909,17 +2909,19 @@ async function serveStaticFile(request, response, requestedPathOverride) {
   stream.pipe(response);
 }
 
+const dashboardApiPort = Number(process.env.DASHBOARD_API_PORT) || 5000;
+
 function proxyToDashboardApi(request, response, url) {
   const targetPath = url.pathname.replace(/^\/dashboard/, "") + url.search;
   const proxyReq = httpRequest(
     {
       hostname: "127.0.0.1",
-      port: 5000,
+      port: dashboardApiPort,
       path: targetPath,
       method: request.method,
       headers: {
         ...request.headers,
-        host: "127.0.0.1:5000",
+        host: `127.0.0.1:${dashboardApiPort}`,
         "x-forwarded-proto": request.headers["x-forwarded-proto"] || "http",
         "x-forwarded-for": request.socket.remoteAddress,
       },
@@ -2931,7 +2933,7 @@ function proxyToDashboardApi(request, response, url) {
   );
   proxyReq.on("error", (err) => {
     console.error("Dashboard API proxy error:", err.message);
-    sendError(response, 502, "Bad Gateway: Backend dashboard API (port 5000) belum aktif atau tidak dapat dihubungi.");
+    sendError(response, 502, `Bad Gateway: Backend dashboard API (port ${dashboardApiPort}) belum aktif atau tidak dapat dihubungi.`);
   });
   request.pipe(proxyReq);
 }
@@ -2984,15 +2986,16 @@ async function serveDashboardSpaFile(request, response, filePath, isHtml = false
 }
 
 function ensureDashboardApiServer() {
-  const socket = connect(5000, "127.0.0.1", () => {
+  const socket = connect(dashboardApiPort, "127.0.0.1", () => {
     socket.destroy();
   });
   socket.on("error", () => {
     const apiServerPath = path.join(publicRoot, "dashboard", "server", "server.js");
     if (existsSync(apiServerPath)) {
-      console.log("Memulai backend API dashboard di port 5000...");
+      console.log(`Memulai backend API dashboard di port ${dashboardApiPort}...`);
       const child = spawn(process.execPath, [apiServerPath], {
         cwd: path.dirname(apiServerPath),
+        env: { ...process.env, PORT: String(dashboardApiPort) },
         stdio: "inherit",
         detached: false,
       });

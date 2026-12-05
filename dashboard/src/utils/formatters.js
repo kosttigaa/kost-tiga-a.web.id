@@ -18,6 +18,49 @@ export const getRoomTypeLabel = (type) => {
 
 export const getRoomDisplayNumber = (roomNumber) => String(roomNumber).slice(-2).padStart(2, '0');
 
+export const HOTSPOT_PROFILES = {
+  athaya: { label: 'Kost Putri Athaya', profile: 'Penghuni-2024' },
+  alya: { label: 'Kost Putri Alya', profile: 'Kost-Putri-Alya' },
+};
+
+export const getHotspotLocationId = (roomNumber, roomsByNumber) => {
+  const raw = String(roomNumber ?? '').trim();
+  if (!raw || raw === '-') return null;
+  const room = roomsByNumber?.get(raw);
+  if (room) return HOTSPOT_PROFILES[room.locationId] ? room.locationId : null;
+  if (/^1\d{2}$/.test(raw)) return 'athaya';
+  if (/^2\d{2}$/.test(raw)) return 'alya';
+  return null;
+};
+
+export const isHotspotRoom = (roomNumber, roomsByNumber) => Boolean(getHotspotLocationId(roomNumber, roomsByNumber));
+
+export const isAthayaRoom = (roomNumber, roomsByNumber) => getHotspotLocationId(roomNumber, roomsByNumber) === 'athaya';
+
+export const generateHotspotCode = (roomNumber, entryDate) => {
+  const digits = String(roomNumber ?? '').trim().replace(/\D/g, '');
+  if (!digits) return null;
+  const xx = digits.slice(-2).padStart(2, '0');
+
+  const rawDate = String(entryDate ?? '').trim();
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(rawDate);
+  if (isoMatch) {
+    return `${xx}${isoMatch[3]}${isoMatch[2]}`;
+  }
+  const dmyMatch = /^(\d{2})[-/](\d{2})[-/](\d{4})$/.exec(rawDate);
+  if (dmyMatch) {
+    return `${xx}${dmyMatch[1]}${dmyMatch[2]}`;
+  }
+  return null;
+};
+
+export const generateAthayaHotspotCode = generateHotspotCode;
+
+export const getTenantHotspotCode = (tenant, roomsByNumber) => {
+  if (!tenant || !isHotspotRoom(tenant.roomNumber, roomsByNumber)) return null;
+  return tenant.hotspotUser || generateHotspotCode(tenant.roomNumber, tenant.entryDate);
+};
+
 export const getRoomLabel = (room) => {
   if (!room) return 'Kamar -';
   return `${LOCATION_NAMES[room.locationId] || 'Kost'} - Kamar ${getRoomDisplayNumber(room.number)}`;
