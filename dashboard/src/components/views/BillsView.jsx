@@ -247,9 +247,6 @@ export default function BillsView({
       {/* Header & Bulan Berjalan Navigator */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#526b5b] mb-1">
-            MANAJEMEN KEUANGAN & SEWA
-          </p>
           <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#242d29] font-heading tracking-[-0.025em] leading-tight">
             Tagihan & Jatuh Tempo
           </h1>
@@ -298,9 +295,6 @@ export default function BillsView({
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#6d716a] mt-0.5">
-              Urutan otomatis ascending per due date (tanggal 1 s/d {new Date(activeYear, activeMonth + 1, 0).getDate()})
-            </p>
           </div>
 
           <button
@@ -619,7 +613,7 @@ export default function BillsView({
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="bg-[#eeeadf] border-b border-[#e8e1d1] text-[11px] font-bold text-[#3c4540] uppercase tracking-[0.05em]">
-                <th className="py-3.5 px-4">Due Date (Urut ▲)</th>
+                <th className="py-3.5 px-4">Due Date</th>
                 <th className="py-3.5 px-4">Penghuni & Kamar</th>
                 <th className="py-3.5 px-4">Nominal Tagihan</th>
                 <th className="py-3.5 px-4">Status Pembayaran</th>

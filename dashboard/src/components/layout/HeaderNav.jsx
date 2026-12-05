@@ -58,9 +58,6 @@ export default function HeaderNav({
               {syncState === 'saved' && 'Tersimpan di server'}
               {syncState === 'error' && 'Gagal menyimpan, mencoba lagi…'}
             </span>
-            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-[#515651] bg-[#eeeadf] px-2.5 py-1 rounded-full border border-[#e8e1d1]">
-              PANEL PRIVAT
-            </span>
           </div>
         </div>
       </header>

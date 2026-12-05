@@ -15,9 +15,6 @@ export default function ComplaintsView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#526b5b] mb-1">
-            ADMINISTRASI SITUS
-          </p>
           <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#242d29] font-heading tracking-[-0.025em] leading-tight">
             Keluhan
           </h1>

@@ -41,9 +41,6 @@ export default function TenantsView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#526b5b] mb-1">
-            ADMINISTRASI SITUS
-          </p>
           <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#242d29] font-heading tracking-[-0.025em] leading-tight">
             Penghuni
           </h1>
@@ -95,16 +92,6 @@ export default function TenantsView({
                     </p>
                   </div>
                 </div>
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${tenant.paymentStatus === 'paid'
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : tenant.paymentStatus === 'overdue'
-                        ? 'bg-rose-100 text-rose-800 font-bold'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}
-                >
-                  {tenant.paymentStatus === 'paid' ? 'Lunas' : tenant.paymentStatus === 'overdue' ? 'Telat' : 'Menunggu'}
-                </span>
               </div>
 
               <div className="bg-[#faf8f5] rounded-xl p-2.5 border border-[#e8e1d1]/70 text-xs text-slate-600 space-y-1">
@@ -189,14 +176,13 @@ export default function TenantsView({
                 <th className="py-3.5 px-4">Kontak / KTP</th>
                 <th className="py-3.5 px-4">Tgl Masuk</th>
                 <th className="py-3.5 px-4">Jatuh Tempo</th>
-                <th className="py-3.5 px-4">Status Bayar</th>
                 <th className="py-3.5 px-4 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredTenants.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400 text-sm">
+                  <td colSpan={5} className="py-8 text-center text-slate-400 text-sm">
                     {tenantSearch ? 'Tidak ada penghuni yang sesuai pencarian.' : 'Belum ada penghuni terdaftar.'}
                   </td>
                 </tr>
@@ -228,18 +214,6 @@ export default function TenantsView({
                     </td>
                     <td className="py-4 px-4 text-slate-600">{formatDate(tenant.entryDate)}</td>
                     <td className="py-4 px-4 font-medium text-slate-900">{formatDate(tenant.dueDate)}</td>
-                    <td className="py-4 px-4">
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-semibold ${tenant.paymentStatus === 'paid'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : tenant.paymentStatus === 'overdue'
-                              ? 'bg-rose-100 text-rose-800 font-bold'
-                              : 'bg-amber-100 text-amber-800'
-                          }`}
-                      >
-                        {tenant.paymentStatus === 'paid' ? 'Lunas' : tenant.paymentStatus === 'overdue' ? 'Telat' : 'Menunggu'}
-                      </span>
-                    </td>
                     <td className="py-4 px-4">
                       <div className="flex items-center justify-center gap-2">
                         <button
