@@ -50,14 +50,25 @@ export default function HeaderNav({
             </h1>
           </div>
           <div className="flex items-center gap-2.5">
-            <span
+            <button
+              type="button"
               role="status"
-              className={`hidden text-[11px] font-semibold sm:inline ${syncState === 'error' ? 'text-rose-600' : 'text-[#6d716a]'}`}
+              aria-live="polite"
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white shadow-xs transition-colors ${
+                syncState === 'error'
+                  ? 'bg-rose-600'
+                  : syncState === 'saving'
+                    ? 'bg-emerald-700'
+                    : 'bg-emerald-600 hover:bg-emerald-700'
+              }`}
             >
-              {syncState === 'saving' && 'Menyimpan…'}
-              {syncState === 'saved' && 'Tersimpan di server'}
-              {syncState === 'error' && 'Gagal menyimpan, mencoba lagi…'}
-            </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              <span>
+                {syncState === 'saving' && 'Menyimpan…'}
+                {syncState === 'saved' && 'Online'}
+                {syncState === 'error' && 'Gagal menyimpan…'}
+              </span>
+            </button>
           </div>
         </div>
       </header>
