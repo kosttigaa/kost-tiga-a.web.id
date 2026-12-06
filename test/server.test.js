@@ -665,6 +665,31 @@ describe("static website server", () => {
     assert.equal(postJson.ok, true);
     assert.equal(postJson.managerPhone, "628990004926");
     assert.match(postJson.whatsappUrl, /wa\.me\/628990004926/);
+    const alyaWaText = new URL(postJson.whatsappUrl).searchParams.get("text");
+    assert.ok(alyaWaText.startsWith("Halo Pengelola Kost Putri: Alya,\nSaya sudah mengisi formulir pendaftaran penghuni baru:"));
+    assert.doesNotMatch(alyaWaText, /Kost Tiga A|Bu Athaya|Mbak Alya/);
+
+    const athayaRes = await fetch(`${baseUrl}/daftar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kost: "Kost Putri: Athaya",
+        fullName: "Fakhrina Test",
+        nik: "3502104110000002",
+        address: "Jl. Monitor No. 9, Bekasi",
+        phone: "0816904926",
+        guardianName: "Wali Test",
+        guardianPhone: "0816904927",
+        vehicle: "Tidak Membawa Kendaraan",
+        ktpImage: fakeKtpBase64,
+        agreement: true,
+      }),
+    });
+    assert.equal(athayaRes.status, 200);
+    const athayaJson = await athayaRes.json();
+    const athayaWaText = new URL(athayaJson.whatsappUrl).searchParams.get("text");
+    assert.ok(athayaWaText.startsWith("Halo Pengelola Kost Putri: Athaya,\nSaya sudah mengisi formulir pendaftaran penghuni baru:"));
+    assert.doesNotMatch(athayaWaText, /Kost Tiga A|Bu Athaya|Mbak Alya/);
 
     // 4b. PDF pendaftaran berisi PII dan harus dilindungi
     const publicPdfRes = await fetch(`${baseUrl}/daftar/pdf/${postJson.id}-bukti.pdf`);

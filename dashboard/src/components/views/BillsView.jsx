@@ -556,7 +556,7 @@ export default function BillsView({
                         : 'bg-amber-50 text-amber-800 border-amber-200'
                     }`}
                   >
-                    <option value="pending">⏳ Menunggu (Belum Bayar)</option>
+                    <option value="pending">⏳ Belum bayar</option>
                     <option value="overdue">⚠️ Telat / Lewat Tempo</option>
                     <option value="paid">✓ Lunas</option>
                   </select>
@@ -730,7 +730,7 @@ export default function BillsView({
                                 : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
                             }`}
                           >
-                            <option value="pending">⏳ Menunggu (Belum Bayar)</option>
+                            <option value="pending">⏳ Belum bayar</option>
                             <option value="overdue">⚠️ Telat / Lewat Tempo</option>
                             <option value="paid">✓ Lunas</option>
                           </select>
