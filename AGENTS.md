@@ -1,21 +1,33 @@
-# Aturan Pengembangan & Deployment Kost Tiga A
+# Kost Tiga A Development and Deployment SOP (ASD-STE100)
 
-## Alur Kerja Deployment (SOP)
-Setiap tugas yang melibatkan penambahan fitur, perbaikan bug, atau perubahan konten website/dashboard harus mengikuti alur kerja 3 tahap:
+## Documentation Standard
+Write all Standard Operating Procedures (SOP) and technical procedures in accordance with ASD-STE100 (Simplified Technical English).
+Use the active voice, imperative verbs, approved unambiguous words, and short sentences (maximum 20 words for instructions).
 
-1. **Uji & Verifikasi Lokal (Deploy ke Local):**
-   - Lakukan modifikasi kode sesuai permintaan.
-   - Jalankan validasi pengujian lokal secara menyeluruh:
-     - Linting: `npm --prefix dashboard run lint`
-     - Build dashboard: `npm run dashboard:build`
-     - Unit/Integration test: `npm test`
-     - Validasi fungsionalitas dan respons server lokal (`http://localhost:3000`).
+## Deployment Procedure (3-Stage SOP)
+Apply this 3-stage procedure to all feature additions, bug fixes, and content updates on the website or dashboard.
 
-2. **Lapor & Menunggu Persetujuan Pengguna (Approval Gate):**
-   - Berikan laporan ringkas mengenai perubahan yang telah selesai dan hasil pengujian lokal.
-   - **STOP & VERIFY:** Jangan pernah mengeksekusi skrip deployment ke server produksi (`deploy.ps1`) atau melakukan git push ke remote sebelum pengguna memberikan persetujuan eksplisit (contoh: *"deploy"*, *"approved"*, *"lanjutkan"*).
+### Stage 1: Test and Verify Locally
+1. Modify the source code according to the user requirements.
+2. Run the dashboard linter:
+   `npm --prefix dashboard run lint`
+3. Build the dashboard production files:
+   `npm run dashboard:build`
+4. Run the automated test suite:
+   `npm test`
+5. Check the local server response at `http://localhost:3000`.
 
-3. **Deploy ke VPS Produksi (Hanya Setelah Approval):**
-   - Setelah persetujuan pengguna diberikan, jalankan skrip deployment otomatis:
-     `pwsh -NoProfile -Command "Set-Location 'kost-tiga-a.web.id'; .\deploy.ps1 -Message '<pesan commit>'"`
-   - Pantau proses build produksi, sinkronisasi git (`origin` dan `personal`), transfer file ke VPS Utama (`162.35.43.69`) dan VPS Backup (`147.139.130.126`), restart PM2, serta konfirmasi status live.
+### Stage 2: Report Results and Wait for Approval
+> **CAUTION:** Do not run `deploy.ps1` or push Git commits before the user gives explicit approval.
+
+1. Send a short report of the code changes and local test results to the user.
+2. Wait until the user sends an explicit approval command (for example: `"deploy"`, `"approved"`, or `"lanjutkan"`).
+
+### Stage 3: Deploy to the Production VPS
+1. Commit all verified changes to the active Git branch.
+2. Run the deployment script from the workspace root:
+   `pwsh -NoProfile -Command "Set-Location 'kost-tiga-a.web.id'; .\deploy.ps1 -Message '<commit message>'"`
+3. Monitor the dashboard build and Git push to the `origin` and `personal` remotes.
+4. Make sure the file transfer completes on Primary VPS (`162.35.43.69`) and Backup VPS (`147.139.130.126`).
+5. Make sure PM2 restarts `kost-tiga-a` and `dashboard-kost` on both servers.
+6. Check `https://kost-tiga-a.web.id/` and `https://kost-tiga-a.web.id/dashboard/` to confirm that the production site is online.

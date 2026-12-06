@@ -6,6 +6,7 @@ import {
   createHotspotManager,
   generateHotspotCode,
   getHotspotLocationId,
+  matchMikrotikUsersToTenants,
   prepareHotspotTasks,
 } from "../dashboard/server/hotspot.js";
 import {
@@ -151,6 +152,59 @@ describe("Athaya & Alya MikroTik hotspot automation", () => {
     ]);
   });
 
+  it("matches legacy manual MikroTik users to tenants and deletes exact synced user on check-out", () => {
+    const rooms = [
+      { id: "101", number: "101", locationId: "athaya" },
+      { id: "108", number: "108", locationId: "athaya" },
+      { id: "201", number: "201", locationId: "alya" },
+    ];
+    const tenants = [
+      { id: "T-0195", name: "Fakhrina", roomNumber: "101", entryDate: "2026-10-20" },
+      { id: "T-3672", name: "Stania", roomNumber: "108", entryDate: "2026-11-17" },
+      { id: "T-0521", name: "Nur Kholipah", roomNumber: "201", entryDate: "2026-11-14" },
+    ];
+
+    const syncResult = matchMikrotikUsersToTenants(tenants, rooms, {
+      athaya: [
+        { ".id": "*6", name: "012009", comment: "Athaya 01", disabled: "false" },
+        { ".id": "*4", name: "081606", comment: "Athaya 08", disabled: "false" },
+        { ".id": "*10", name: "081711", comment: "Athaya 08", disabled: "false" },
+      ],
+      alya: [
+        { ".id": "*A", name: "01010101", comment: "Farhan", disabled: "false" },
+        { ".id": "*5", name: "011402", comment: "Alya 01", disabled: "false" },
+      ],
+    });
+
+    assert.deepEqual(
+      syncResult.mappings.map((m) => ({ tenantId: m.tenantId, hotspotUser: m.hotspotUser })),
+      [
+        { tenantId: "T-0195", hotspotUser: "012009" },
+        { tenantId: "T-3672", hotspotUser: "081711" },
+        { tenantId: "T-0521", hotspotUser: "011402" },
+      ],
+    );
+    assert.equal(syncResult.duplicateRoomUsers.length, 1);
+    assert.equal(syncResult.duplicateRoomUsers[0].chosen, "081711");
+
+    // Terapkan hasil sync ke tenant, lalu pastikan saat check-out yang dihapus adalah user MikroTik asli (012009, bukan 012010)
+    const syncedTenants = tenants.map((t) => ({
+      ...t,
+      hotspotUser: syncResult.mappings.find((m) => m.tenantId === t.id)?.hotspotUser,
+    }));
+    const deleteTasks = prepareHotspotTasks(
+      { tenants: { upsert: [], remove: ["T-0195", "T-0521"] } },
+      { rooms, tenants: syncedTenants },
+    );
+    assert.deepEqual(
+      deleteTasks.map((t) => ({ locationId: t.locationId, username: t.username })),
+      [
+        { locationId: "athaya", username: "012009" },
+        { locationId: "alya", username: "011402" },
+      ],
+    );
+  });
+
   describe("MikroTik REST API multi-router integration (Athaya & Alya)", () => {
     let mockRouter;
     let routerUrl;
@@ -291,14 +345,14 @@ describe("Athaya & Alya MikroTik hotspot automation", () => {
         password: "010112",
         profile: "Penghuni-2024",
         server: "athaya",
-        comment: "010112",
+        comment: "Athaya 01",
       });
       assert.deepEqual(requests[1].body, {
         name: "111111",
         password: "111111",
         profile: "Kost-Putri-Alya",
         server: "kost alya",
-        comment: "111111",
+        comment: "Alya 11",
       });
 
       // 2. Check-out Alya (pastikan query string 'kost%20alya' menemukan dan menghapus user + sesi aktif)

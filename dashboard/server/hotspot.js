@@ -6,14 +6,22 @@ export const HOTSPOT_LOCATION_DEFAULTS = {
     envPrefix: 'MIKROTIK_ATHAYA',
     profile: 'Penghuni-2024',
     server: 'athaya',
-    resolveComment: (customComment, username) => customComment || username,
+    resolveComment: (customComment, username, roomNumber) => {
+      if (customComment) return customComment;
+      const xx = getRoomDisplayDigits(roomNumber) || String(username ?? '').slice(0, 2);
+      return xx ? `Athaya ${xx}` : 'Athaya';
+    },
   },
   alya: {
     label: 'Alya',
     envPrefix: 'MIKROTIK_ALYA',
     profile: 'Kost-Putri-Alya',
     server: 'kost alya',
-    resolveComment: (customComment, username) => customComment || username,
+    resolveComment: (customComment, username, roomNumber) => {
+      if (customComment) return customComment;
+      const xx = getRoomDisplayDigits(roomNumber) || String(username ?? '').slice(0, 2);
+      return xx ? `Alya ${xx}` : 'Alya';
+    },
   },
 };
 
@@ -248,6 +256,13 @@ export function createMikrotikHotspotClient(options = {}) {
     return payload;
   };
 
+  const listUsers = async () => {
+    const query = buildRouterQuery({ server: hotspotServer });
+    const list = await requestRouter(`/rest/ip/hotspot/user?${query}`);
+    if (!Array.isArray(list)) return [];
+    return list.filter((item) => item && (!item.server || item.server === hotspotServer));
+  };
+
   const findUsersByName = async (name) => {
     const query = buildRouterQuery({ name, server: hotspotServer });
     const list = await requestRouter(`/rest/ip/hotspot/user?${query}`);
@@ -255,8 +270,8 @@ export function createMikrotikHotspotClient(options = {}) {
     return list.filter((item) => item && item.name === name && (!item.server || item.server === hotspotServer));
   };
 
-  const createUser = async (hotspotUsername) => {
-    const comment = defaults.resolveComment(customComment, hotspotUsername);
+  const createUser = async (hotspotUsername, { roomNumber } = {}) => {
+    const comment = defaults.resolveComment(customComment, hotspotUsername, roomNumber);
     const userPayload = {
       name: hotspotUsername,
       password: hotspotUsername,
@@ -356,9 +371,133 @@ export function createMikrotikHotspotClient(options = {}) {
     locationId,
     label: defaults.label,
     isConfigured,
+    listUsers,
     createUser,
     deleteUser,
   };
+}
+
+const isSixDigitRoomUser = (name, xx) => {
+  if (!/^\d{6}$/.test(String(name ?? ''))) return false;
+  if (String(name).slice(0, 2) !== xx) return false;
+  const dd = Number(String(name).slice(2, 4));
+  const mm = Number(String(name).slice(4, 6));
+  return dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12;
+};
+
+const matchesRoomComment = (comment, locationId, xx) => {
+  const text = String(comment ?? '').trim();
+  if (!text) return false;
+  const roomNum = Number(xx);
+  const pattern = new RegExp(`^${locationId}\\s*0*${roomNum}(?!\\d)`, 'i');
+  return pattern.test(text);
+};
+
+/**
+ * Cocokkan daftar user aktif dari MikroTik Athaya & Alya ke penghuni di database
+ * berdasarkan nomor kamar (2 digit XX) dan/atau comment kamar ("Athaya XX" / "Alya XX").
+ * Mengabaikan akun non-kamar (misalnya akun pemilik 8 digit "01010101" / "Farhan").
+ */
+export function matchMikrotikUsersToTenants(tenants, rooms, routerUsersByLocation = {}, { overwrite = false } = {}) {
+  const roomByNumber = new Map(
+    (rooms ?? []).map((room) => [String(room.number), room]),
+  );
+
+  const mappings = [];
+  const unmatchedTenants = [];
+  const duplicateRoomUsers = [];
+
+  for (const tenant of tenants ?? []) {
+    const locationId = getHotspotLocationId(tenant.roomNumber, roomByNumber);
+    if (!locationId) continue;
+
+    const routerUsers = routerUsersByLocation[locationId];
+    if (!Array.isArray(routerUsers)) continue;
+
+    // Jika tenant sudah punya hotspotUser yang memang masih eksis di MikroTik, pertahankan kecuali overwrite=true
+    if (!overwrite && tenant.hotspotUser) {
+      const stillExists = routerUsers.some((u) => u?.name === tenant.hotspotUser);
+      if (stillExists) continue;
+    }
+
+    const xx = getRoomDisplayDigits(tenant.roomNumber);
+    if (!xx) continue;
+
+    const candidates = routerUsers.filter((u) => {
+      if (!u?.name || u.disabled === 'true') return false;
+      if (matchesRoomComment(u.comment, locationId, xx)) return true;
+      return isSixDigitRoomUser(u.name, xx);
+    });
+
+    if (candidates.length === 0) {
+      unmatchedTenants.push({
+        tenantId: tenant.id,
+        tenantName: tenant.name,
+        roomNumber: String(tenant.roomNumber),
+        locationId,
+      });
+      continue;
+    }
+
+    const expectedByEntryDate = generateHotspotCode(tenant.roomNumber, tenant.entryDate);
+    const exactMatch = expectedByEntryDate
+      ? candidates.find((u) => u.name === expectedByEntryDate)
+      : null;
+    const chosen = exactMatch || candidates[candidates.length - 1];
+
+    if (candidates.length > 1) {
+      duplicateRoomUsers.push({
+        locationId,
+        roomNumber: String(tenant.roomNumber),
+        chosen: chosen.name,
+        others: candidates.filter((u) => u.name !== chosen.name).map((u) => u.name),
+      });
+    }
+
+    if (tenant.hotspotUser !== chosen.name) {
+      mappings.push({
+        tenantId: tenant.id,
+        tenantName: tenant.name,
+        roomNumber: String(tenant.roomNumber),
+        locationId,
+        previousHotspotUser: tenant.hotspotUser || null,
+        hotspotUser: chosen.name,
+      });
+    }
+  }
+
+  return { mappings, unmatchedTenants, duplicateRoomUsers };
+}
+
+export async function syncHotspotUsersFromRouters(db, hotspotManager, { overwrite = false } = {}) {
+  if (!db?.isInitialized?.() || !db?.updateTenantHotspotUsers) {
+    return { updatedCount: 0, mappings: [], unmatchedTenants: [], duplicateRoomUsers: [] };
+  }
+
+  const routerUsersByLocation = {};
+  for (const [locId, client] of Object.entries(hotspotManager.clients ?? {})) {
+    if (!client?.isConfigured) continue;
+    try {
+      routerUsersByLocation[locId] = await client.listUsers();
+    } catch (err) {
+      console.warn(`[Hotspot ${client.label}] Gagal membaca daftar user dari MikroTik:`, err?.message || err);
+    }
+  }
+
+  if (Object.keys(routerUsersByLocation).length === 0) {
+    return { updatedCount: 0, mappings: [], unmatchedTenants: [], duplicateRoomUsers: [] };
+  }
+
+  const currentData = db.readAll({ includeTransactions: false });
+  const result = matchMikrotikUsersToTenants(
+    currentData.tenants,
+    currentData.rooms,
+    routerUsersByLocation,
+    { overwrite },
+  );
+
+  const updatedCount = db.updateTenantHotspotUsers(result.mappings);
+  return { updatedCount, ...result };
 }
 
 export function createHotspotManager(configs = {}) {
@@ -392,7 +531,7 @@ export function createHotspotManager(configs = {}) {
 
       try {
         const res = task.action === 'create'
-          ? await client.createUser(task.username)
+          ? await client.createUser(task.username, { roomNumber: task.roomNumber })
           : await client.deleteUser(task.username);
         results.push({ ...res, roomNumber: task.roomNumber });
       } catch (err) {

@@ -271,9 +271,30 @@ export function openDatabase(file) {
     console.warn('Migrasi registrations.jsonl dilewati:', err?.message || err);
   }
 
+  const updateTenantHotspotUsers = db.transaction((mappings) => {
+    if (!Array.isArray(mappings) || mappings.length === 0) return 0;
+    const tenantTable = tables.tenants;
+    const getRow = db.prepare('SELECT * FROM tenants WHERE id = ?');
+    let updatedCount = 0;
+
+    for (const { tenantId, hotspotUser } of mappings) {
+      if (!tenantId || !hotspotUser) continue;
+      const existingRow = getRow.get(tenantId);
+      if (!existingRow) continue;
+      const record = toRecord(tenantTable, existingRow);
+      if (record.hotspotUser === hotspotUser) continue;
+      record.hotspotUser = hotspotUser;
+      tenantTable.upsert.run(toRow(tenantTable, record));
+      updatedCount += 1;
+    }
+
+    return updatedCount;
+  });
+
   return {
     readAll,
     applyChanges,
+    updateTenantHotspotUsers,
     isInitialized,
     checkpoint: (mode = 'PASSIVE') => db.pragma(`wal_checkpoint(${mode})`),
     serialize: () => db.serialize(),

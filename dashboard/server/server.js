@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { COLLECTIONS, HttpError, openDatabase } from './db.js';
-import { createHotspotManager, prepareHotspotTasks } from './hotspot.js';
+import { createHotspotManager, prepareHotspotTasks, syncHotspotUsersFromRouters } from './hotspot.js';
 import { buildXlsx } from './xlsx.js';
 
 const serverDir = import.meta.dirname;
@@ -274,6 +274,15 @@ app.use((err, _req, res, _next) => {
 
 const server = app.listen(PORT, HOST, () => {
   console.log(`Kost Tiga A API berjalan di http://${HOST}:${PORT} (database: ${DB_PATH})`);
+  syncHotspotUsersFromRouters(db, hotspotManager)
+    .then(({ updatedCount }) => {
+      if (updatedCount > 0) {
+        console.log(`[Hotspot Sync] Berhasil menyinkronkan ${updatedCount} akun Wi-Fi penghuni dari MikroTik ke database.`);
+      }
+    })
+    .catch((err) => {
+      console.warn('[Hotspot Sync] Sinkronisasi awal dilewati:', err?.message || err);
+    });
 });
 
 const shutdown = () => {

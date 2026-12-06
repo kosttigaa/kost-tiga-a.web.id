@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "clicks": "node scripts/clicks.js",
+    "hotspot:sync": "node scripts/sync-hotspot-users.js",
     "test": "node --test",
     "dashboard:dev": "npm --prefix dashboard run dev",
     "dashboard:build": "npm --prefix dashboard run build",
