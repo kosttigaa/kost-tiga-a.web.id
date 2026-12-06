@@ -804,6 +804,7 @@ export default function App() {
         {activeTab === 'registrations' && (
           <RegistrationsView
             registrations={registrations}
+            isAdmin={isAdmin}
             onUpdateStatus={handleUpdateRegistrationStatus}
             onCheckInFromRegistration={handleCheckInFromRegistration}
             onDeleteRegistration={handleDeleteRegistration}

@@ -42,6 +42,9 @@ const request = async (path, { method = 'GET', body, blob = false } = {}) => {
 export const login = (username, password) => request('/login', { method: 'POST', body: { username, password } });
 export const fetchData = () => request('/data');
 export const pushChanges = (changes, { init = false } = {}) => request('/sync', { method: 'POST', body: { init, changes } });
+export const fetchTelegramRecipients = () => request('/telegram-recipients');
+export const addTelegramRecipient = (name, chatId) => request('/telegram-recipients', { method: 'POST', body: { name, chatId } });
+export const removeTelegramRecipient = (chatId) => request(`/telegram-recipients/${encodeURIComponent(chatId)}`, { method: 'DELETE' });
 
 export const downloadExport = async (name, filename) => {
   const blob = await request(`/export/${name}`, { blob: true });

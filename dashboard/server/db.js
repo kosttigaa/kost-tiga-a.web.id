@@ -143,6 +143,10 @@ export function openDatabase(file) {
   db.pragma('busy_timeout = 5000');
   db.pragma('foreign_keys = ON');
   db.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+  db.exec(`CREATE TABLE IF NOT EXISTS telegram_recipients (
+    chat_id TEXT PRIMARY KEY,
+    name TEXT NOT NULL
+  )`);
 
   const tables = Object.fromEntries(
     Object.entries(COLLECTIONS).map(([name, spec]) => [name, buildTable(db, name, spec)]),
@@ -296,6 +300,9 @@ export function openDatabase(file) {
     applyChanges,
     updateTenantHotspotUsers,
     isInitialized,
+    listTelegramRecipients: () => db.prepare('SELECT chat_id AS chatId, name FROM telegram_recipients ORDER BY name, chat_id').all(),
+    addTelegramRecipient: (chatId, name) => db.prepare('INSERT INTO telegram_recipients (chat_id, name) VALUES (?, ?)').run(chatId, name),
+    removeTelegramRecipient: (chatId) => db.prepare('DELETE FROM telegram_recipients WHERE chat_id = ?').run(chatId).changes,
     checkpoint: (mode = 'PASSIVE') => db.pragma(`wal_checkpoint(${mode})`),
     serialize: () => db.serialize(),
     close: () => db.close(),

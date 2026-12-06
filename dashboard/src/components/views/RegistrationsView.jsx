@@ -13,9 +13,11 @@ import {
 } from 'lucide-react';
 import { formatDate } from '../../utils/formatters';
 import { getToken } from '../../api';
+import TelegramRecipients from './TelegramRecipients';
 
 export default function RegistrationsView({
   registrations = [],
+  isAdmin,
   onUpdateStatus,
   onCheckInFromRegistration,
   onDeleteRegistration,
@@ -81,6 +83,8 @@ export default function RegistrationsView({
           </p>
         </div>
       </div>
+
+      {isAdmin && <TelegramRecipients />}
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

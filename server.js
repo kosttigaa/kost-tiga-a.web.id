@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompress, constants as zlibConstants, gzip } from "node:zlib";
 import { promisify } from "node:util";
+import { notifyRegistration } from "./dashboard/server/telegram.js";
 
 const brotliCompressAsync = promisify(brotliCompress);
 const gzipAsync = promisify(gzip);
@@ -32,7 +33,7 @@ const contentTypes = new Map([
   [".webp", "image/webp"],
 ]);
 const privateFiles = new Set(["server.js", "admin-logs.html"]);
-const privateDirectories = new Set(["test", "data", "scripts", "mobile"]);
+const privateDirectories = new Set(["test", "data", "scripts", "mobile", "postman"]);
 const clickTargets = new Set(["athaya", "alya"]);
 const roomTypes = ["ac", "nonac"];
 const clickPages = new Set(["index.html", "2.html", "3.html", "4.html", "5.html", "6.html"]);
@@ -404,14 +405,13 @@ async function readRegistrations(dataDir) {
 
 let regWriteQueue = Promise.resolve();
 
-async function saveRegistration(dataDir, entry) {
+async function saveRegistration(dataDir, entry, dbPath) {
   const task = regWriteQueue.then(async () => {
     await mkdir(dataDir, { recursive: true });
     await appendFile(path.join(dataDir, "registrations.jsonl"), JSON.stringify(entry) + "\n", "utf8");
 
     // Simpan ke database SQLite kost.db
     try {
-      const dbPath = process.env.DB_PATH || path.join(publicRoot, "dashboard", "server", "data", "kost.db");
       if (existsSync(dbPath)) {
         const db = new DatabaseSync(dbPath);
         db.exec(`
@@ -2104,7 +2104,7 @@ h1{margin:0 0 10px;font-family:Manrope,sans-serif;font-size:clamp(26px,5vw,34px)
 </html>`;
 }
 
-async function handleDaftar(request, response, dataDir) {
+async function handleDaftar(request, response, dataDir, dbPath, sendRegistrationNotification) {
   if (request.method === "GET" || request.method === "HEAD") {
     const body = renderDaftarPage();
     const hash = createHash("sha256").update(daftarScript).digest("base64");
@@ -2267,7 +2267,10 @@ async function handleDaftar(request, response, dataDir) {
     agreement: typeof agreement === "boolean" ? "Saya menyatakan setuju untuk mematuhi seluruh tata tertib yang berlaku di kost ini serta bersedia menerima sanksi apabila melakukan pelanggaran." : agreement,
   };
 
-  await saveRegistration(dataDir, entry);
+  await saveRegistration(dataDir, entry, dbPath);
+  void sendRegistrationNotification(entry).catch((error) => {
+    console.error("Notifikasi Telegram gagal membaca database:", error.message);
+  });
 
   const managerPhone = isAthaya ? "628990004926" : "628990004926";
   const managerName = isAthaya ? "Bu Athaya" : "Mbak Alya";
@@ -3011,6 +3014,12 @@ export function createServer({
   adminUser = process.env.ADMIN_USER,
   adminPassword = process.env.ADMIN_PASSWORD,
   serveDashboardSpa = false,
+  dbPath = process.env.DB_PATH || path.join(publicRoot, "dashboard", "server", "data", "kost.db"),
+  sendRegistrationNotification = (registration) => notifyRegistration({
+    dbPath,
+    token: process.env.TELEGRAM_BOT_TOKEN,
+    registration,
+  }),
 } = {}) {
   if (Boolean(adminUser) !== Boolean(adminPassword)) {
     throw new Error("ADMIN_USER and ADMIN_PASSWORD must be configured together.");
@@ -3052,7 +3061,7 @@ export function createServer({
     } else if (pathname.startsWith("/daftar/pdf/")) {
       handler = handleProtectedPdfDownload(request, response, dataDir, adminAuth, adminSessions);
     } else if (pathname === "/daftar" || pathname === "/daftar/") {
-      handler = handleDaftar(request, response, dataDir);
+      handler = handleDaftar(request, response, dataDir, dbPath, sendRegistrationNotification);
     } else if (pathname === "/formulir" || pathname === "/formulir/") {
       response.writeHead(301, { Location: "/daftar", "Cache-Control": "public, max-age=86400" });
       response.end();
