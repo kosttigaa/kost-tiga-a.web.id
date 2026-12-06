@@ -181,28 +181,6 @@ api.get('/data', requireAuth, (req, res) => {
   res.json(db.readAll({ includeTransactions: req.session.role === 'admin' }));
 });
 
-api.get('/telegram-recipients', requireAuth, requireAdmin, (_req, res) => {
-  res.json({ recipients: db.listTelegramRecipients() });
-});
-
-api.post('/telegram-recipients', requireAuth, requireAdmin, (req, res) => {
-  const { name, chatId } = req.body ?? {};
-  if (typeof name !== 'string' || !name.trim() || name.trim().length > 100 ||
-      typeof chatId !== 'string' || !/^[1-9]\d{0,15}$/.test(chatId)) {
-    throw new HttpError(400, 'Nama dan ID chat Telegram pribadi yang valid wajib diisi');
-  }
-  if (db.listTelegramRecipients().some((recipient) => recipient.chatId === chatId)) {
-    throw new HttpError(409, 'ID chat Telegram sudah terdaftar');
-  }
-  db.addTelegramRecipient(chatId, name.trim());
-  res.status(201).json({ recipients: db.listTelegramRecipients() });
-});
-
-api.delete('/telegram-recipients/:chatId', requireAuth, requireAdmin, (req, res) => {
-  if (!db.removeTelegramRecipient(req.params.chatId)) throw new HttpError(404, 'Penerima tidak ditemukan');
-  res.json({ recipients: db.listTelegramRecipients() });
-});
-
 api.post('/sync', requireAuth, async (req, res) => {
   const { init = false, changes } = req.body ?? {};
   const isAdmin = req.session.role === 'admin';

@@ -55,23 +55,6 @@ Angka 0 menampilkan "penuh". Perubahan langsung tampil tanpa restart.
 
 ## Panel admin
 
-### Notifikasi pendaftaran melalui Telegram
-
-Admin dapat menambah atau menghapus penerima pada bagian **Pendaftar Online** di dashboard. Masukkan nama dan ID chat pribadi Telegram berupa angka. Nama pengguna Telegram tidak dapat digunakan sebagai ID chat.
-
-1. Buat bot melalui BotFather.
-
-> **CAUTION:** Mengubah environment proses produksi dan me-restart proses dapat memengaruhi situs.
-
-2. Simpan token bot sebagai `TELEGRAM_BOT_TOKEN` pada environment proses website utama.
-3. Minta setiap penerima membuka bot dan menekan **Mulai**.
-4. Baca `message.chat.id` dari Bot API `getUpdates` setelah penerima mengirim pesan kepada bot.
-5. Tambahkan nama dan ID chat setiap penerima melalui dashboard.
-
-Jangan bagikan token bot atau respons `getUpdates`: keduanya dapat berisi data pribadi. `getUpdates` tidak tersedia saat webhook bot aktif. Proses website dan dashboard harus memakai database SQLite yang sama. Jika memakai `DB_PATH`, atur nilai yang sama pada kedua proses. Atur token dan database pada setiap server yang menerima pendaftaran.
-
-Pesan hanya berisi pilihan kost dan ID pendaftaran; detail pendaftar tetap berada di dashboard. Pengiriman dilakukan setelah pendaftaran tersimpan. Kegagalan pengiriman dicatat pada log website dan tidak membatalkan pendaftaran. Sistem tidak mengulang pesan yang gagal atau mengirim ulang setelah server berhenti.
-
 Log akses, statistik, dan kamar kosong sekarang tersedia pada satu halaman `/admin`. Menu di halaman hanya berpindah ke bagian `#logs`, `#stats`, dan `#rooms`; halaman memakai query `?data=logs` untuk memuat data log tanpa membuat route admin terpisah. URL lama `/admin/logs`, `/admin/stats`, dan `/admin/kamar` mengarahkan ke bagian yang sesuai di panel admin. Akses ke `/dashboard` otomatis dialihkan (redirect 301) ke `/admin`.
 
 Dashboard memakai form login dengan pasangan `ADMIN_USER` dan `ADMIN_PASSWORD`. Setelah login, server membuat sesi cookie `HttpOnly` yang berlaku 8 jam; tombol Keluar mencabut sesi tersebut. HTTP Basic Auth tidak digunakan lagi. Atur kedua environment variable sebelum menjalankan server dan jangan simpan password ke Git.

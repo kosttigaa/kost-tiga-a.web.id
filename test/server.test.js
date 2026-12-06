@@ -25,7 +25,7 @@ describe("static website server", () => {
 
   before(async () => {
     dataDir = await mkdtemp(path.join(tmpdir(), "kost-clicks-"));
-    server = createServer({ dataDir, dbPath: path.join(dataDir, "kost.db") });
+    server = createServer({ dataDir });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     baseUrl = `http://127.0.0.1:${server.address().port}`;
   });
@@ -88,7 +88,6 @@ describe("static website server", () => {
       "/SERVER.js",
       "/package.json",
       "/test/server.test.js",
-      "/postman/mocks/telegram/default.js",
       "/..%2fserver.js",
       "/.git/config",
     ]) {
@@ -678,7 +677,7 @@ describe("static website server", () => {
     assert.ok(unauthKtp.status === 401 || unauthKtp.status === 503);
 
     // 6. Access upload with admin secret
-    const adminServer = createServer({ dataDir, dbPath: path.join(dataDir, "kost.db"), adminSecret: "secret-key" });
+    const adminServer = createServer({ dataDir, adminSecret: "secret-key" });
     await new Promise((resolve) => adminServer.listen(0, "127.0.0.1", resolve));
     try {
       const adminBaseUrl = `http://127.0.0.1:${adminServer.address().port}`;
