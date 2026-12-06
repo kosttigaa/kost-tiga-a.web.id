@@ -1,7 +1,7 @@
 # Kost Tiga A Development and Deployment SOP (ASD-STE100)
 
-## Documentation Standard
-Write all Standard Operating Procedures (SOP) and technical procedures in accordance with ASD-STE100 (Simplified Technical English).
+## Documentation and Chat Standard
+Write all chat responses, Standard Operating Procedures (SOP), and technical procedures in accordance with ASD-STE100 (Simplified Technical English).
 Use the active voice, imperative verbs, approved unambiguous words, and short sentences (maximum 20 words for instructions).
 
 ## Deployment Procedure (3-Stage SOP)
