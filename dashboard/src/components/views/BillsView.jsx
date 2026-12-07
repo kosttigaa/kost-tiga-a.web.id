@@ -255,12 +255,12 @@ export default function BillsView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {onAddTransaction && (
             <button
               type="button"
               onClick={onAddTransaction}
-              className="min-h-[42px] px-4 bg-[#354c3f] hover:bg-[#1f3028] text-white rounded-[10px] text-[13px] font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"
+              className="w-full sm:w-auto justify-center min-h-[42px] px-4 bg-[#354c3f] hover:bg-[#1f3028] text-white rounded-[10px] text-[13px] font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"
             >
               <CreditCard className="w-4 h-4" /> Catat Pembayaran Baru
             </button>
@@ -319,17 +319,17 @@ export default function BillsView({
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Tagihan Aktif */}
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Total Tagihan</span>
-            <div className="p-1.5 sm:p-2 bg-[#eeeadf] text-[#354c3f] rounded-lg border border-[#e8e1d1]">
+            <div className="p-1.5 sm:p-2 bg-[#eeeadf] text-[#354c3f] rounded-lg border border-[#e8e1d1] shrink-0">
               <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-slate-900">{formatRupiah(stats.totalNominal)}</div>
+            <div className="text-base sm:text-2xl font-bold text-slate-900 break-words">{formatRupiah(stats.totalNominal)}</div>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1">
               Dari <span className="font-semibold text-slate-700">{stats.totalCount}</span> penyewa
             </p>
@@ -337,15 +337,15 @@ export default function BillsView({
         </div>
 
         {/* Belum Bayar / Menunggu */}
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-amber-600">Menunggu Bayar</span>
-            <div className="p-1.5 sm:p-2 bg-amber-50 text-amber-600 rounded-lg border border-amber-100">
+            <div className="p-1.5 sm:p-2 bg-amber-50 text-amber-600 rounded-lg border border-amber-100 shrink-0">
               <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-amber-700">{formatRupiah(stats.pendingNominal)}</div>
+            <div className="text-base sm:text-2xl font-bold text-amber-700 break-words">{formatRupiah(stats.pendingNominal)}</div>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1">
               <span className="font-semibold text-amber-700">{stats.pendingCount}</span> kamar
             </p>
@@ -353,15 +353,15 @@ export default function BillsView({
         </div>
 
         {/* Lewat Jatuh Tempo / Telat */}
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-rose-200 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-rose-200 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-rose-600">Lewat Tempo</span>
-            <div className="p-1.5 sm:p-2 bg-rose-50 text-rose-600 rounded-lg border border-rose-100">
+            <div className="p-1.5 sm:p-2 bg-rose-50 text-rose-600 rounded-lg border border-rose-100 shrink-0">
               <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-rose-600">{formatRupiah(stats.overdueNominal)}</div>
+            <div className="text-base sm:text-2xl font-bold text-rose-600 break-words">{formatRupiah(stats.overdueNominal)}</div>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1">
               <span className="font-semibold text-rose-600">{stats.overdueCount}</span> tagihan telat
             </p>
@@ -369,15 +369,15 @@ export default function BillsView({
         </div>
 
         {/* Sudah Lunas */}
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-600">Sudah Lunas</span>
-            <div className="p-1.5 sm:p-2 bg-emerald-50 text-emerald-600 rounded-lg border border-emerald-100">
+            <div className="p-1.5 sm:p-2 bg-emerald-50 text-emerald-600 rounded-lg border border-emerald-100 shrink-0">
               <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-emerald-600">{formatRupiah(stats.paidNominal)}</div>
+            <div className="text-base sm:text-2xl font-bold text-emerald-600 break-words">{formatRupiah(stats.paidNominal)}</div>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1">
               <span className="font-semibold text-emerald-600">{stats.paidCount}</span> kamar lunas
             </p>
@@ -386,27 +386,27 @@ export default function BillsView({
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         {/* Search */}
-        <div className="bg-white p-3 sm:p-3.5 rounded-[12px] border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex items-center gap-3 flex-1">
+        <div className="bg-white p-3 sm:p-3.5 rounded-[12px] border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex items-center gap-3 flex-1 min-w-0">
           <Search className="w-5 h-5 text-[#6d716a] shrink-0" />
           <input
             type="text"
             placeholder="Cari nama penghuni, nomor kamar, atau nomor handphone..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-sm text-[#242d29] placeholder:text-[#9c978b] focus:outline-none bg-transparent"
+            className="w-full min-w-0 text-sm text-[#242d29] placeholder:text-[#9c978b] focus:outline-none bg-transparent"
           />
         </div>
 
         {/* Filter Buttons & Dropdowns */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
           {/* Status Filter */}
-          <div className="flex items-center bg-white p-1 rounded-xl border border-[#e8e1d1] text-xs font-semibold text-slate-600 shrink-0">
+          <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-[#e8e1d1] text-xs font-semibold text-slate-600 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
+              className={`min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'all' ? 'bg-[#1f3028] text-white shadow-xs' : 'hover:bg-slate-100'
               }`}
             >
@@ -415,7 +415,7 @@ export default function BillsView({
             <button
               type="button"
               onClick={() => setStatusFilter('unpaid')}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
+              className={`min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'unpaid' ? 'bg-[#1f3028] text-white shadow-xs' : 'hover:bg-slate-100'
               }`}
             >
@@ -424,7 +424,7 @@ export default function BillsView({
             <button
               type="button"
               onClick={() => setStatusFilter('overdue')}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
+              className={`min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'overdue' ? 'bg-rose-600 text-white shadow-xs' : 'hover:bg-slate-100 text-rose-700'
               }`}
             >
@@ -433,7 +433,7 @@ export default function BillsView({
             <button
               type="button"
               onClick={() => setStatusFilter('paid')}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
+              className={`min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'paid' ? 'bg-emerald-700 text-white shadow-xs' : 'hover:bg-slate-100 text-emerald-700'
               }`}
             >
@@ -442,11 +442,11 @@ export default function BillsView({
           </div>
 
           {/* Location Filter */}
-          <div className="relative shrink-0">
+          <div className="relative w-full sm:w-auto shrink-0">
             <select
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
-              className="text-xs font-semibold bg-white border border-[#e8e1d1] rounded-xl px-3 py-2 text-slate-700 focus:outline-none cursor-pointer"
+              className="w-full sm:w-auto min-h-[38px] text-xs font-semibold bg-white border border-[#e8e1d1] rounded-xl px-3 py-2 text-slate-700 focus:outline-none cursor-pointer"
             >
               <option value="all">Semua Lokasi</option>
               <option value="athaya">Athaya</option>
@@ -457,8 +457,8 @@ export default function BillsView({
         </div>
       </div>
 
-      {/* Mobile Bills Card Feed (visible on < md screens) */}
-      <div className="block md:hidden space-y-3">
+      {/* Mobile Bills Card Feed (visible on < lg screens) */}
+      <div className="block lg:hidden space-y-3">
         {filteredBills.length === 0 ? (
           <div className="bg-white rounded-xl border border-[#e8e1d1] p-8 text-center text-slate-400 text-sm">
             <Receipt className="w-8 h-8 mx-auto mb-2 opacity-40" />
@@ -485,12 +485,12 @@ export default function BillsView({
             >
               {/* Header: Room badge + Tenant name & Due Date Badge */}
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">
                     {getRoomDisplayNumber(tenant.roomNumber)}
                   </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 text-sm leading-tight">{tenant.name}</h3>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-slate-900 text-sm leading-tight break-words">{tenant.name}</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       {getRoomLocation(tenant.roomNumber, roomByNumber)}
                       {room?.type && ` • ${getRoomTypeLabel(room.type)}`}
@@ -499,7 +499,7 @@ export default function BillsView({
                 </div>
 
                 {/* Due status pill */}
-                <div>
+                <div className="shrink-0">
                   {effectiveStatus === 'paid' ? (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Lunas
@@ -525,7 +525,7 @@ export default function BillsView({
               </div>
 
               {/* Info: Due Date + Nominal Tagihan */}
-              <div className="bg-[#faf8f5] rounded-xl p-2.5 border border-[#e8e1d1]/70 flex items-center justify-between">
+              <div className="bg-[#faf8f5] rounded-xl p-2.5 border border-[#e8e1d1]/70 flex items-center justify-between gap-2">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Jatuh Tempo</span>
                   <div className="flex items-center gap-1 text-xs font-bold text-slate-800 mt-0.5">
@@ -608,7 +608,7 @@ export default function BillsView({
       </div>
 
       {/* Desktop Bills Table - Ascending by Due Date */}
-      <div className="hidden md:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
+      <div className="hidden lg:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
@@ -748,7 +748,7 @@ export default function BillsView({
                             type="button"
                             title="Kirim Pesan Tagihan via WhatsApp untuk Due Date Bulan Ini"
                             onClick={() => onSendWhatsAppReminder(tenant, dueDateForMonth)}
-                            className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
+                            className="min-h-[36px] px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
                           >
                             <Send className="w-3.5 h-3.5 text-emerald-600" />
                             <span>WA Tagihan</span>
@@ -760,7 +760,7 @@ export default function BillsView({
                               type="button"
                               title="Catat transaksi pembayaran kas dan lunaskan tagihan bulan ini"
                               onClick={() => onPayBill(tenant, dueDateForMonth)}
-                              className="px-2.5 py-1.5 bg-[#354c3f] hover:bg-[#1f3028] text-white rounded-lg text-xs font-semibold flex items-center gap-1 shadow-xs transition cursor-pointer"
+                              className="min-h-[36px] px-2.5 py-1.5 bg-[#354c3f] hover:bg-[#1f3028] text-white rounded-lg text-xs font-semibold flex items-center gap-1 shadow-xs transition cursor-pointer"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
                               <span>Catat Bayar</span>
@@ -770,7 +770,7 @@ export default function BillsView({
                               type="button"
                               title="Lihat Kuitansi Pembayaran Terakhir"
                               onClick={() => onSelectReceipt(latestReceipt)}
-                              className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
+                              className="min-h-[36px] px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
                             >
                               <FileText className="w-3.5 h-3.5 text-slate-600" />
                               <span>Kuitansi</span>
@@ -780,7 +780,7 @@ export default function BillsView({
                               type="button"
                               title="Catat Pembayaran Tambahan"
                               onClick={() => onPayBill(tenant, dueDateForMonth)}
-                              className="px-2 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-xs font-medium flex items-center gap-1 transition cursor-pointer"
+                              className="min-h-[36px] px-2 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg text-xs font-medium flex items-center gap-1 transition cursor-pointer"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
                               <span>Bayar</span>

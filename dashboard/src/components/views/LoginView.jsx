@@ -12,7 +12,7 @@ export default function LoginView({
 }) {
   return (
     <div className="min-h-screen min-h-dvh flex items-center justify-center p-4">
-      <div className="w-full max-w-sm bg-white rounded-3xl shadow-[0_16px_40px_rgba(36,45,41,0.08)] border border-slate-200 p-8">
+      <div className="w-full max-w-sm bg-white rounded-3xl shadow-[0_16px_40px_rgba(36,45,41,0.08)] border border-slate-200 p-5 sm:p-8">
         <div className="text-center mb-6">
           <Logo3A size="xl" className="mb-3" />
           <h1 className="text-2xl font-black text-slate-900 font-heading tracking-tight">Kost Tiga A</h1>

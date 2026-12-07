@@ -39,16 +39,17 @@
       justify-content: space-between;
     }
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 850px) {
       body {
         padding: 10px;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
       .page-a4 {
         width: 100%;
+        max-width: 210mm;
         min-width: 0;
         height: auto;
-        min-height: 297mm;
+        min-height: 0;
         margin-bottom: 20px;
         padding: 16px 12px;
         gap: 16px;
@@ -56,6 +57,10 @@
     }
 
     @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
       body {
         background: transparent;
         padding: 0;
@@ -112,7 +117,7 @@
       <!-- Main Title -->
       <div class="text-center my-4">
         <span class="text-violet-600 font-extrabold text-xs uppercase tracking-widest bg-violet-50 px-3 py-1 rounded-full">Unit Kamar Bersih & Siap Huni</span>
-        <h1 class="text-4xl font-black text-slate-900 tracking-tight mt-1">KOST PUTRI: ATHAYA</h1>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">KOST PUTRI: ATHAYA</h1>
         <p class="text-slate-600 text-xs mt-1 max-w-md mx-auto">
           Kost tenang untuk mahasiswi dan karyawati. Kamar 3 x 4 m, bebas jam malam, dengan akses gerbang mandiri.
         </p>
@@ -254,7 +259,7 @@
       <!-- Main Title -->
       <div class="text-center my-4">
         <span class="text-rose-600 font-extrabold text-xs uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full">Hunian Ramah, Nyaman & Asri</span>
-        <h1 class="text-4xl font-black text-slate-900 tracking-tight mt-1">KOST PUTRI ALYA</h1>
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">KOST PUTRI ALYA</h1>
         <p class="text-slate-600 text-xs mt-1 max-w-md mx-auto">
           Kost nyaman untuk mahasiswi dan karyawati, dengan kamar mandi dalam, perabot lengkap, dan akses gerbang mandiri 24 jam.
         </p>

@@ -36,21 +36,26 @@
       box-sizing: border-box;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 850px) {
       body {
         padding: 10px;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
       .poster-a4 {
         width: 100%;
+        max-width: 210mm;
         min-width: 0;
         height: auto;
-        min-height: 297mm;
+        min-height: 0;
         margin-bottom: 20px;
         gap: 16px;
       }
     }
     @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
       body {
         background: transparent;
         padding: 0;
@@ -131,7 +136,7 @@
       </div>
 
       <!-- Side Badges -->
-      <div class="sm:col-span-4 print:col-span-4 grid grid-cols-3 sm:flex sm:flex-col print:flex print:flex-col justify-between gap-2">
+      <div class="sm:col-span-4 print:col-span-4 grid grid-cols-1 min-[400px]:grid-cols-3 sm:flex sm:flex-col print:flex print:flex-col justify-between gap-2">
         <div class="bg-purple-100 border-2 border-slate-900 rounded-2xl p-2 sm:p-3 print:p-3 text-center shadow-[3px_3px_0px_0px_#0f172a]">
           <p class="text-[9px] uppercase font-black text-purple-700">Tersedia</p>
           <p class="text-xs font-black text-slate-900 mt-0.5">AC / Non-AC</p>
@@ -244,7 +249,7 @@
       </div>
 
       <!-- Side Badges -->
-      <div class="sm:col-span-4 print:col-span-4 grid grid-cols-3 sm:flex sm:flex-col print:flex print:flex-col justify-between gap-2">
+      <div class="sm:col-span-4 print:col-span-4 grid grid-cols-1 min-[400px]:grid-cols-3 sm:flex sm:flex-col print:flex print:flex-col justify-between gap-2">
         <div class="bg-pink-100 border-2 border-slate-900 rounded-2xl p-2 sm:p-3 print:p-3 text-center shadow-[3px_3px_0px_0px_#0f172a]">
           <p class="text-[9px] uppercase font-black text-rose-700">Tersedia</p>
           <p class="text-xs font-black text-slate-900 mt-0.5">AC / Non-AC</p>

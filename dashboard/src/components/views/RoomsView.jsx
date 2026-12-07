@@ -49,7 +49,7 @@ export default function RoomsView({
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
             <Filter className="w-4 h-4" /> Filter:
           </div>
-          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2">
+          <div className="grid grid-cols-1 sm:flex sm:items-center gap-2">
             <select
               value={roomFilterStatus}
               onChange={(e) => setRoomFilterStatus(e.target.value)}
@@ -129,13 +129,13 @@ export default function RoomsView({
                 className={`${statusConfig.card} rounded-2xl border shadow-sm overflow-hidden hover:shadow-md transition flex flex-col justify-between`}
               >
                 <div>
-                  <div className={`p-4 border-b ${statusConfig.headerBorder} flex items-center justify-between`}>
-                    <div>
+                  <div className={`p-4 border-b ${statusConfig.headerBorder} flex items-center justify-between gap-2`}>
+                    <div className="min-w-0">
                       <span className="text-xs font-bold text-slate-400">{LOCATION_NAMES[room.locationId] || 'Kost'}</span>
                       <h3 className="text-xl font-bold text-slate-900">Kamar {getRoomDisplayNumber(room.number)}</h3>
                     </div>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-bold border ${statusConfig.badge}`}
+                      className={`shrink-0 px-3 py-1 rounded-full text-xs font-bold border ${statusConfig.badge}`}
                     >
                       {statusConfig.label}
                     </span>
@@ -178,14 +178,14 @@ export default function RoomsView({
                   <button
                     type="button"
                     onClick={() => onEditRoom(room)}
-                    className="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 cursor-pointer"
                   >
                     <Edit className="w-3.5 h-3.5" /> Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteRoom(room.id)}
-                    className="px-3 py-1.5 text-xs font-semibold text-rose-600 hover:text-rose-800 flex items-center gap-1 cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 text-xs font-semibold text-rose-600 hover:text-rose-800 flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> Hapus
                   </button>

@@ -58,7 +58,7 @@ export default function ComplaintsView({
                 <div className="mt-3">
                   <h4 className="font-bold text-base text-slate-900">{getRoomLocation(item.roomNumber, roomByNumber)}</h4>
                   <p className="text-xs text-slate-500">Pelapor: {item.tenantName}</p>
-                  <p className="text-sm text-slate-700 mt-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <p className="text-sm text-slate-700 mt-2 bg-slate-50 p-3 rounded-xl border border-slate-100 break-words">
                     "{item.issue}"
                   </p>
                 </div>
@@ -76,7 +76,7 @@ export default function ComplaintsView({
                     <button
                       type="button"
                       onClick={() => onUpdateComplaintStatus(item.id, 'in_progress')}
-                      className="px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg cursor-pointer"
                     >
                       Proses
                     </button>
@@ -85,7 +85,7 @@ export default function ComplaintsView({
                     <button
                       type="button"
                       onClick={() => onUpdateComplaintStatus(item.id, 'resolved')}
-                      className="px-2.5 py-1 text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg flex items-center gap-1 cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg flex items-center gap-1 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" /> Selesai
                     </button>

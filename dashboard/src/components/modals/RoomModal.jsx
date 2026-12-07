@@ -120,7 +120,7 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
   return (
     <Modal title={title} onClose={onClose} maxWidth="max-w-xl">
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar</label>
             <input
@@ -147,7 +147,7 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Tipe Kamar</label>
             <select

@@ -68,8 +68,8 @@ export default function TenantsView({
         />
       </div>
 
-      {/* Mobile Tenants Card Feed (visible on < md screens) */}
-      <div className="block md:hidden space-y-3">
+      {/* Mobile Tenants Card Feed (visible on < lg screens) */}
+      <div className="block lg:hidden space-y-3">
         {filteredTenants.length === 0 ? (
           <div className="bg-white rounded-xl border border-[#e8e1d1] p-8 text-center text-slate-400 text-sm">
             {tenantSearch ? 'Tidak ada penghuni yang sesuai pencarian.' : 'Belum ada penghuni terdaftar.'}
@@ -95,31 +95,31 @@ export default function TenantsView({
               </div>
 
               <div className="bg-[#faf8f5] rounded-xl p-2.5 border border-[#e8e1d1]/70 text-xs text-slate-600 space-y-1">
-                <div className="flex justify-between">
-                  <span className="text-[11px] text-slate-400">Kontak:</span>
-                  <span className="font-semibold text-slate-800">{tenant.phone}</span>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[11px] text-slate-400 shrink-0">Kontak:</span>
+                  <span className="font-semibold text-slate-800 text-right min-w-0 break-words">{tenant.phone}</span>
                 </div>
                 {tenant.ktp && (
-                  <div className="flex justify-between">
-                    <span className="text-[11px] text-slate-400">NIK / KTP:</span>
-                    <span className="font-mono text-[11px] text-slate-700">{tenant.ktp}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[11px] text-slate-400 shrink-0">NIK / KTP:</span>
+                    <span className="font-mono text-[11px] text-slate-700 text-right min-w-0 break-all">{tenant.ktp}</span>
                   </div>
                 )}
-                <div className="flex justify-between">
-                  <span className="text-[11px] text-slate-400">Masuk & Jatuh Tempo:</span>
+                <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
+                  <span className="text-[11px] text-slate-400 shrink-0">Masuk & Jatuh Tempo:</span>
                   <span className="font-medium text-slate-800">
                     {formatDate(tenant.entryDate)} → <strong className="text-slate-900">{formatDate(tenant.dueDate)}</strong>
                   </span>
                 </div>
                 {tenant.deposit > 0 && (
-                  <div className="flex justify-between">
-                    <span className="text-[11px] text-slate-400">Deposit:</span>
-                    <span className="font-medium text-slate-700">{formatRupiah(tenant.deposit)}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[11px] text-slate-400 shrink-0">Deposit:</span>
+                    <span className="font-medium text-slate-700 text-right">{formatRupiah(tenant.deposit)}</span>
                   </div>
                 )}
                 {getTenantHotspotCode(tenant, roomByNumber) && (
-                  <div className="flex justify-between items-center pt-0.5">
-                    <span className="text-[11px] text-slate-400">Wi-Fi Hotspot:</span>
+                  <div className="flex justify-between items-center gap-2 pt-0.5">
+                    <span className="text-[11px] text-slate-400 shrink-0">Wi-Fi Hotspot:</span>
                     <span className="font-mono font-bold text-[11px] text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded border border-teal-200 inline-flex items-center gap-1">
                       <Wifi className="w-3 h-3 text-teal-600" />
                       {getTenantHotspotCode(tenant, roomByNumber)}
@@ -166,8 +166,8 @@ export default function TenantsView({
         )}
       </div>
 
-      {/* Desktop Tenants Table (visible on >= md screens) */}
-      <div className="hidden md:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
+      {/* Desktop Tenants Table (visible on >= lg screens) */}
+      <div className="hidden lg:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
@@ -191,7 +191,7 @@ export default function TenantsView({
                   <tr key={tenant.id} className="hover:bg-slate-50/80 transition">
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                        <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm shrink-0">
                           {getRoomDisplayNumber(tenant.roomNumber)}
                         </div>
                         <div>
@@ -212,15 +212,15 @@ export default function TenantsView({
                       <p className="text-slate-800 font-medium">{tenant.phone}</p>
                       <p className="text-xs text-slate-400 font-mono">NIK: {tenant.ktp}</p>
                     </td>
-                    <td className="py-4 px-4 text-slate-600">{formatDate(tenant.entryDate)}</td>
-                    <td className="py-4 px-4 font-medium text-slate-900">{formatDate(tenant.dueDate)}</td>
+                    <td className="py-4 px-4 text-slate-600 whitespace-nowrap">{formatDate(tenant.entryDate)}</td>
+                    <td className="py-4 px-4 font-medium text-slate-900 whitespace-nowrap">{formatDate(tenant.dueDate)}</td>
                     <td className="py-4 px-4">
                       <div className="flex items-center justify-center gap-2">
                         <button
                           type="button"
                           title="Kirim Tagihan via WhatsApp"
                           onClick={() => onSendWhatsAppReminder(tenant)}
-                          className="p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition cursor-pointer"
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center p-2 text-emerald-600 hover:bg-emerald-50 rounded-lg transition cursor-pointer"
                         >
                           <Send className="w-4 h-4" />
                         </button>
@@ -228,7 +228,7 @@ export default function TenantsView({
                           type="button"
                           title="Edit Biodata"
                           onClick={() => onEditTenant(tenant)}
-                          className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
@@ -240,7 +240,7 @@ export default function TenantsView({
                               onCheckoutTenant(tenant);
                             }
                           }}
-                          className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
                         >
                           <LogOut className="w-4 h-4" />
                         </button>

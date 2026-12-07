@@ -74,11 +74,11 @@ export default function HeaderNav({
       </header>
 
       <div className="mx-auto max-w-6xl px-4 pt-6 md:px-8">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           {/* Segmented Pill Navigation Bar */}
           <nav
             aria-label="Navigasi admin"
-            className="flex w-full min-w-0 items-center gap-1 overflow-x-auto no-scrollbar rounded-2xl border border-[#e8e1d1] bg-[#eeeadf]/80 p-1.5 shadow-[0_1px_3px_rgba(36,45,41,0.03)] lg:w-auto"
+            className="flex w-full min-w-0 items-center gap-1 overflow-x-auto no-scrollbar rounded-2xl border border-[#e8e1d1] bg-[#eeeadf]/80 p-1.5 shadow-[0_1px_3px_rgba(36,45,41,0.03)] xl:w-auto"
           >
             {TAB_CONFIG.filter(({ id }) => allowedTabs.includes(id)).map(({ id, label, icon: Icon }) => {
               const isActive = activeTab === id;
@@ -124,15 +124,15 @@ export default function HeaderNav({
           </nav>
 
           {/* Action Buttons: Ekspor & Keluar */}
-          <div className="flex items-center justify-end gap-2 self-end lg:self-auto shrink-0">
+          <div className="flex items-center justify-end gap-2 w-full sm:w-auto sm:self-end xl:self-auto shrink-0">
             {isAdmin && (
-              <div className="relative">
+              <div className="relative flex-1 sm:flex-initial">
                 <button
                   type="button"
                   onClick={() => setIsExportOpen(open => !open)}
                   aria-haspopup="menu"
                   aria-expanded={isExportOpen}
-                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#e8e1d1] bg-white px-3.5 text-[13px] font-bold text-[#3c4540] hover:border-[#d8cba9] hover:bg-[#eeeadf] hover:text-[#242d29] shadow-xs transition-all cursor-pointer"
+                  className="w-full sm:w-auto inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#e8e1d1] bg-white px-3.5 text-[13px] font-bold text-[#3c4540] hover:border-[#d8cba9] hover:bg-[#eeeadf] hover:text-[#242d29] shadow-xs transition-all cursor-pointer"
                 >
                   <Download className="h-4 w-4 shrink-0 text-[#526b5b]" />
                   <span>Ekspor</span>
@@ -140,7 +140,7 @@ export default function HeaderNav({
                 {isExportOpen && (
                   <>
                     <div className="fixed inset-0 z-30" onClick={() => setIsExportOpen(false)} />
-                    <div role="menu" className="absolute right-0 z-40 mt-2 w-56 overflow-hidden rounded-xl border border-[#e8e1d1] bg-white py-1 shadow-xl">
+                    <div role="menu" className="absolute left-0 sm:left-auto sm:right-0 z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[#e8e1d1] bg-white py-1 shadow-xl">
                       {EXPORT_OPTIONS.map((option) => (
                         <button
                           key={option.name}
@@ -150,7 +150,7 @@ export default function HeaderNav({
                             setIsExportOpen(false);
                             onExport(option);
                           }}
-                          className="flex w-full items-center gap-2 px-4 py-2 text-left text-xs font-semibold text-[#3c4540] hover:bg-[#eeeadf] cursor-pointer"
+                          className="flex w-full items-center gap-2 px-4 py-2.5 min-h-[40px] text-left text-xs font-semibold text-[#3c4540] hover:bg-[#eeeadf] cursor-pointer"
                         >
                           {option.name === 'database' ? (
                             <Database className="h-4 w-4 text-[#354c3f]" />
@@ -168,7 +168,7 @@ export default function HeaderNav({
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#e8e1d1] bg-white px-3.5 text-[13px] font-bold text-[#3c4540] hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 shadow-xs transition-all cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#e8e1d1] bg-white px-3.5 text-[13px] font-bold text-[#3c4540] hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 shadow-xs transition-all cursor-pointer"
             >
               <LogOut className="h-4 w-4 shrink-0 opacity-70" />
               <span>Keluar</span>

@@ -76,7 +76,7 @@ export default function RegistrationsView({
           <h1 className="text-[26px] sm:text-[32px] font-extrabold text-[#242d29] font-heading tracking-[-0.025em] leading-tight">
             Pendaftar Online
           </h1>
-          <p className="text-[14px] text-[#6d716a] mt-1">
+          <p className="text-[14px] text-[#6d716a] mt-1 break-words">
             Daftar calon penghuni yang mendaftar melalui formulir resmi https://kost-tiga-a.web.id/daftar.
           </p>
         </div>
@@ -108,11 +108,11 @@ export default function RegistrationsView({
               : 'bg-white text-[#242d29] border-[#e8e1d1] hover:border-amber-300'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-1.5">
             <p className={`text-xs font-semibold ${statusFilter === 'pending' ? 'text-white/80' : 'text-amber-700'}`}>
               Menunggu Konfirmasi
             </p>
-            <Clock className="w-4 h-4 opacity-70" />
+            <Clock className="w-4 h-4 opacity-70 shrink-0" />
           </div>
           <p className="text-2xl font-extrabold mt-1 font-heading">{stats.pending}</p>
         </button>
@@ -126,11 +126,11 @@ export default function RegistrationsView({
               : 'bg-white text-[#242d29] border-[#e8e1d1] hover:border-emerald-300'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-1.5">
             <p className={`text-xs font-semibold ${statusFilter === 'approved' ? 'text-white/80' : 'text-emerald-700'}`}>
               Disetujui
             </p>
-            <Check className="w-4 h-4 opacity-70" />
+            <Check className="w-4 h-4 opacity-70 shrink-0" />
           </div>
           <p className="text-2xl font-extrabold mt-1 font-heading">{stats.approved}</p>
         </button>
@@ -144,11 +144,11 @@ export default function RegistrationsView({
               : 'bg-white text-[#242d29] border-[#e8e1d1] hover:border-rose-300'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-1.5">
             <p className={`text-xs font-semibold ${statusFilter === 'rejected' ? 'text-white/80' : 'text-rose-700'}`}>
               Ditolak
             </p>
-            <X className="w-4 h-4 opacity-70" />
+            <X className="w-4 h-4 opacity-70 shrink-0" />
           </div>
           <p className="text-2xl font-extrabold mt-1 font-heading">{stats.rejected}</p>
         </button>
@@ -156,22 +156,22 @@ export default function RegistrationsView({
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="flex-1 bg-white p-3 rounded-xl border border-[#e8e1d1] flex items-center gap-2.5">
-          <Search className="w-4 h-4 text-[#6d716a]" />
+        <div className="flex-1 bg-white p-3 rounded-xl border border-[#e8e1d1] flex items-center gap-2.5 min-w-0">
+          <Search className="w-4 h-4 text-[#6d716a] shrink-0" />
           <input
             type="text"
             placeholder="Cari nama calon penghuni, nomor WA, NIK, alamat..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full text-xs sm:text-sm text-[#242d29] placeholder:text-[#9c978b] focus:outline-none bg-transparent"
+            className="w-full min-w-0 text-xs sm:text-sm text-[#242d29] placeholder:text-[#9c978b] focus:outline-none bg-transparent"
           />
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 w-full sm:w-auto">
           <select
             value={kostFilter}
             onChange={(e) => setKostFilter(e.target.value)}
-            className="bg-white border border-[#e8e1d1] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-[#242d29] focus:outline-none cursor-pointer"
+            className="w-full sm:w-auto bg-white border border-[#e8e1d1] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-[#242d29] focus:outline-none cursor-pointer"
           >
             <option value="all">Semua Lokasi Kost</option>
             <option value="athaya">Kost Putri Athaya</option>
@@ -228,8 +228,8 @@ export default function RegistrationsView({
         </button>
       </div>
 
-      {/* Mobile Registrations Card Feed (visible on < md screens) */}
-      <div className="block md:hidden space-y-3">
+      {/* Mobile Registrations Card Feed (visible on < xl screens) */}
+      <div className="block xl:hidden space-y-3">
         {filtered.length === 0 ? (
           <div className="bg-white rounded-xl border border-[#e8e1d1] p-8 text-center text-[#6d716a] text-sm">
             {statusFilter === 'pending'
@@ -249,17 +249,17 @@ export default function RegistrationsView({
                 className="bg-white rounded-2xl border border-[#e8e1d1] p-4 shadow-xs space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#eeeadf] text-[#354c3f] border border-[#e8e1d1]">
                         {item.kost || 'Kost Tiga A'}
                       </span>
                       <span className="text-[11px] text-[#6d716a]">{formatDate(item.date)}</span>
                     </div>
-                    <h3 className="font-bold text-[#242d29] text-sm mt-1 leading-tight">{item.fullName}</h3>
-                    <p className="text-[11px] text-[#6d716a] font-mono mt-0.5">NIK: {item.nik || '-'}</p>
+                    <h3 className="font-bold text-[#242d29] text-sm mt-1 leading-tight break-words">{item.fullName}</h3>
+                    <p className="text-[11px] text-[#6d716a] font-mono mt-0.5 break-all">NIK: {item.nik || '-'}</p>
                   </div>
-                  <div>
+                  <div className="shrink-0">
                     {isApproved && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                         <Check className="w-3 h-3" /> Disetujui
@@ -279,37 +279,37 @@ export default function RegistrationsView({
                 </div>
 
                 <div className="bg-[#faf8f5] rounded-xl p-2.5 border border-[#e8e1d1]/70 text-xs text-slate-600 space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">Kontak WhatsApp:</span>
-                    <div className="flex items-center gap-1.5 font-semibold text-[#242d29]">
-                      <span>{item.phone}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-slate-400 shrink-0">Kontak WhatsApp:</span>
+                    <div className="flex items-center gap-1.5 font-semibold text-[#242d29] min-w-0">
+                      <span className="break-all">{item.phone}</span>
                       {phoneDigits && (
                         <a
                           href={`https://wa.me/${phoneDigits}?text=Halo%20kak%20${encodeURIComponent(item.fullName)}%2C%20terkait%20pendaftaran%20di%20${encodeURIComponent(item.kost || 'Kost Tiga A')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-emerald-700 hover:text-emerald-800 p-0.5"
+                          className="text-emerald-700 hover:text-emerald-800 p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg"
                           title="Chat WhatsApp"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
+                          <MessageCircle className="w-4 h-4" />
                         </a>
                       )}
                     </div>
                   </div>
                   {(item.guardianName || item.guardianPhone) && (
-                    <div className="flex justify-between text-[11px]">
-                      <span className="text-slate-400">Wali:</span>
-                      <span className="text-slate-700">{item.guardianName || '-'} ({item.guardianPhone || '-'})</span>
+                    <div className="flex justify-between gap-2 text-[11px]">
+                      <span className="text-slate-400 shrink-0">Wali:</span>
+                      <span className="text-slate-700 text-right min-w-0 break-words">{item.guardianName || '-'} ({item.guardianPhone || '-'})</span>
                     </div>
                   )}
                   {item.vehicle && (
-                    <div className="flex justify-between text-[11px]">
-                      <span className="text-slate-400">Kendaraan:</span>
-                      <span className="text-slate-700">{item.vehicle}</span>
+                    <div className="flex justify-between gap-2 text-[11px]">
+                      <span className="text-slate-400 shrink-0">Kendaraan:</span>
+                      <span className="text-slate-700 text-right min-w-0 break-words">{item.vehicle}</span>
                     </div>
                   )}
                   {item.address && (
-                    <div className="text-[11px] text-slate-500 pt-0.5 border-t border-slate-200/60">
+                    <div className="text-[11px] text-slate-500 pt-0.5 border-t border-slate-200/60 break-words">
                       Alamat: {item.address}
                     </div>
                   )}
@@ -321,7 +321,7 @@ export default function RegistrationsView({
                     <button
                       type="button"
                       onClick={() => setPreviewImage(getUploadUrl(item.ktpImage))}
-                      className="flex-1 justify-center min-h-[32px] px-2.5 py-1 bg-white border border-[#e8e1d1] rounded-lg text-xs font-semibold text-[#354c3f] hover:bg-[#eeeadf] inline-flex items-center gap-1 cursor-pointer"
+                      className="flex-1 justify-center min-h-[38px] px-2.5 py-1.5 bg-white border border-[#e8e1d1] rounded-lg text-xs font-semibold text-[#354c3f] hover:bg-[#eeeadf] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <ImageIcon className="w-3.5 h-3.5" /> Lihat KTP
                     </button>
@@ -334,7 +334,7 @@ export default function RegistrationsView({
                       href={getUploadUrl(item.pdfFile)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 justify-center min-h-[32px] px-2.5 py-1 bg-white border border-sky-200 rounded-lg text-xs font-semibold text-sky-700 hover:bg-sky-50 inline-flex items-center gap-1"
+                      className="flex-1 justify-center min-h-[38px] px-2.5 py-1.5 bg-white border border-sky-200 rounded-lg text-xs font-semibold text-sky-700 hover:bg-sky-50 inline-flex items-center gap-1"
                     >
                       <FileText className="w-3.5 h-3.5" /> Bukti PDF
                     </a>
@@ -366,8 +366,8 @@ export default function RegistrationsView({
                       <span className="flex-1 text-[11px] text-slate-400">Pendaftaran telah diproses</span>
                       <button
                         type="button"
-                        onClick={() => onDeleteRegistration(item)}
-                        className="min-h-[34px] px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer"
+                        onClick={() => onDeleteRegistration(item.id)}
+                        className="min-h-[38px] px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" /> Hapus
                       </button>
@@ -380,8 +380,8 @@ export default function RegistrationsView({
         )}
       </div>
 
-      {/* Desktop List / Table (visible on >= md screens) */}
-      <div className="hidden md:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
+      {/* Desktop List / Table (visible on >= xl screens) */}
+      <div className="hidden xl:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
         {filtered.length === 0 ? (
           <div className="p-12 text-center text-[#6d716a] text-sm">
             {statusFilter === 'pending'
@@ -524,7 +524,7 @@ export default function RegistrationsView({
                                     onUpdateStatus(item.id, 'rejected');
                                   }
                                 }}
-                                className="p-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 transition cursor-pointer"
+                                className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 transition cursor-pointer"
                                 title="Tolak Pendaftaran"
                               >
                                 <X className="w-3.5 h-3.5" />
@@ -544,7 +544,7 @@ export default function RegistrationsView({
                                     onUpdateStatus(item.id, 'pending');
                                   }
                                 }}
-                                className="px-2 py-1 text-[11px] font-semibold rounded border border-[#e8e1d1] text-[#6d716a] hover:bg-[#eeeadf] transition cursor-pointer"
+                                className="min-h-[36px] px-2.5 py-1 text-[11px] font-semibold rounded border border-[#e8e1d1] text-[#6d716a] hover:bg-[#eeeadf] transition cursor-pointer"
                                 title="Kembalikan ke antrean pendaftar"
                               >
                                 Buka Lagi
@@ -556,7 +556,7 @@ export default function RegistrationsView({
                             <button
                               type="button"
                               onClick={() => onUpdateStatus(item.id, 'pending')}
-                              className="px-2.5 py-1 text-xs font-semibold rounded border border-[#e8e1d1] text-[#3c4540] hover:bg-[#eeeadf] transition cursor-pointer"
+                              className="min-h-[36px] px-2.5 py-1 text-xs font-semibold rounded border border-[#e8e1d1] text-[#3c4540] hover:bg-[#eeeadf] transition cursor-pointer"
                             >
                               Pulihkan ke Menunggu
                             </button>
@@ -566,7 +566,7 @@ export default function RegistrationsView({
                           <button
                             type="button"
                             onClick={() => onDeleteRegistration(item.id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                            className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                             title="Hapus data pendaftaran"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -589,32 +589,32 @@ export default function RegistrationsView({
           onClick={() => setPreviewImage(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-2xl w-full p-4 overflow-hidden relative shadow-2xl"
+            className="bg-white rounded-2xl max-w-2xl w-full p-4 max-h-[92dvh] flex flex-col overflow-hidden relative shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-center pb-3 border-b border-slate-200">
+            <div className="flex justify-between items-center gap-2 pb-3 border-b border-slate-200 shrink-0">
               <h3 className="font-bold text-[#242d29] text-sm">Foto KTP Pendaftar</h3>
               <button
                 type="button"
                 onClick={() => setPreviewImage(null)}
-                className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"
+                className="p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="mt-4 flex items-center justify-center bg-slate-100 rounded-xl overflow-hidden min-h-[300px]">
+            <div className="mt-4 overflow-y-auto min-h-0 flex-1 flex items-center justify-center bg-slate-100 rounded-xl p-2 min-h-[160px] sm:min-h-[260px]">
               <img
                 src={previewImage}
                 alt="Foto KTP"
-                className="max-h-[70vh] w-auto object-contain rounded-lg"
+                className="max-h-[65dvh] w-auto object-contain rounded-lg"
               />
             </div>
-            <div className="mt-3 flex justify-end">
+            <div className="mt-3 flex justify-end shrink-0">
               <a
                 href={previewImage}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 bg-[#1f3028] text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5"
+                className="min-h-[38px] px-3.5 py-2 bg-[#1f3028] text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5"
               >
                 Buka di Tab Baru <ExternalLink className="w-3 h-3" />
               </a>

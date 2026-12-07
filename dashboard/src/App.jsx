@@ -669,13 +669,13 @@ export default function App() {
   return (
     <div className="min-h-screen text-slate-800">
       {toastMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-in fade-in slide-in-from-bottom-2 max-w-md">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 bg-slate-900 text-white px-4 sm:px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-in fade-in slide-in-from-bottom-2 sm:max-w-md">
           {toastVariant === 'warning' ? (
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
           ) : (
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           )}
-          <span className="text-sm font-medium">{toastMsg}</span>
+          <span className="text-sm font-medium min-w-0 break-words">{toastMsg}</span>
         </div>
       )}
 

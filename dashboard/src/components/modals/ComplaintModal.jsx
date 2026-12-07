@@ -25,7 +25,7 @@ export default function ComplaintModal({
   return (
     <Modal title="Buat Laporan Keluhan / Kerusakan" onClose={onClose} maxWidth="max-w-md">
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar</label>
             <select
@@ -62,7 +62,7 @@ export default function ComplaintModal({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Prioritas</label>
             <select

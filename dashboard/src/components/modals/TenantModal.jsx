@@ -134,7 +134,7 @@ export default function TenantModal({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor WhatsApp / HP</label>
             <input
@@ -157,7 +157,7 @@ export default function TenantModal({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Pilih Kamar Kosong</label>
             <select
@@ -195,7 +195,7 @@ export default function TenantModal({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Tanggal Masuk</label>
             <input
@@ -219,7 +219,7 @@ export default function TenantModal({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Status Pembayaran</label>
             <select
@@ -261,7 +261,7 @@ export default function TenantModal({
 
         {!isEditing && (
           <div className="p-3 bg-blue-50/70 border border-blue-100 rounded-xl">
-            <div className="flex justify-between items-center mb-1">
+            <div className="flex flex-wrap justify-between items-center gap-1.5 mb-1">
               <label className="text-xs font-bold text-blue-900">
                 Pembayaran Pertama Masuk (Otomatis Masuk Kas)
               </label>

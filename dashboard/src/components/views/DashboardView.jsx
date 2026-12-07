@@ -60,11 +60,11 @@ export default function DashboardView({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Tingkat Hunian</span>
-            <div className="p-1.5 sm:p-2 bg-[#eeeadf] text-[#354c3f] rounded-lg border border-[#e8e1d1]"><BedDouble className="w-4 h-4 sm:w-5 sm:h-5" /></div>
+            <div className="p-1.5 sm:p-2 bg-[#eeeadf] text-[#354c3f] rounded-lg border border-[#e8e1d1] shrink-0"><BedDouble className="w-4 h-4 sm:w-5 sm:h-5" /></div>
           </div>
           <div className="mt-2 sm:mt-3">
             <div className="text-xl sm:text-2xl font-bold text-slate-900">{occupancyRate}%</div>
@@ -81,35 +81,35 @@ export default function DashboardView({
           </div>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Pemasukan</span>
-            <div className="p-1.5 sm:p-2 bg-emerald-50 text-emerald-600 rounded-lg"><TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" /></div>
+            <div className="p-1.5 sm:p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0"><TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" /></div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-emerald-600">{formatRupiah(totalIncome)}</div>
+            <div className="text-base sm:text-2xl font-bold text-emerald-600 break-words">{formatRupiah(totalIncome)}</div>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-1">Akumulasi sewa & denda</p>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Pengeluaran</span>
-            <div className="p-1.5 sm:p-2 bg-rose-50 text-rose-600 rounded-lg"><TrendingDown className="w-4 h-4 sm:w-5 sm:h-5" /></div>
+            <div className="p-1.5 sm:p-2 bg-rose-50 text-rose-600 rounded-lg shrink-0"><TrendingDown className="w-4 h-4 sm:w-5 sm:h-5" /></div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-rose-600">{formatRupiah(totalExpense)}</div>
+            <div className="text-base sm:text-2xl font-bold text-rose-600 break-words">{formatRupiah(totalExpense)}</div>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-1">Listrik, air, wifi & servis</p>
           </div>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
+          <div className="flex items-center justify-between gap-1.5">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Laba Bersih</span>
-            <div className="p-1.5 sm:p-2 bg-indigo-50 text-indigo-600 rounded-lg"><DollarSign className="w-4 h-4 sm:w-5 sm:h-5" /></div>
+            <div className="p-1.5 sm:p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0"><DollarSign className="w-4 h-4 sm:w-5 sm:h-5" /></div>
           </div>
           <div className="mt-2 sm:mt-3">
-            <div className="text-lg sm:text-2xl font-bold text-indigo-700">{formatRupiah(netProfit)}</div>
+            <div className="text-base sm:text-2xl font-bold text-indigo-700 break-words">{formatRupiah(netProfit)}</div>
             <p className="text-[11px] sm:text-xs text-emerald-600 font-medium mt-1">Kas operasional aktif</p>
           </div>
         </div>
@@ -117,10 +117,10 @@ export default function DashboardView({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 bg-rose-100 text-rose-600 rounded-lg"><Clock className="w-4 h-4" /></div>
-              <div>
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-2 bg-rose-100 text-rose-600 rounded-lg shrink-0"><Clock className="w-4 h-4" /></div>
+              <div className="min-w-0">
                 <h3 className="font-semibold text-slate-900 text-base">Perlu Ditagih / Jatuh Tempo</h3>
                 <p className="text-xs text-slate-500">Penghuni yang mendekati jatuh tempo pembayaran</p>
               </div>
@@ -128,7 +128,7 @@ export default function DashboardView({
             <button
               type="button"
               onClick={() => onSelectTab('bills')}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer shrink-0 whitespace-nowrap py-1.5 px-2 min-h-[36px]"
             >
               Lihat Semua
             </button>
@@ -161,7 +161,7 @@ export default function DashboardView({
                       <button
                         type="button"
                         onClick={() => onSendWhatsAppReminder(t, t.dueDate)}
-                        className="px-3 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                        className="px-3 py-1.5 min-h-[38px] shrink-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
                       >
                         <Send className="w-3.5 h-3.5" /> WA Tagihan
                       </button>
@@ -175,12 +175,12 @@ export default function DashboardView({
 
         <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between gap-2 mb-4">
               <h3 className="font-semibold text-slate-900 text-base">Keluhan Terkini</h3>
               <button
                 type="button"
                 onClick={() => onSelectTab('complaints')}
-                className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer shrink-0 whitespace-nowrap py-1.5 px-2 min-h-[36px]"
               >
                 Buka Tiket
               </button>
@@ -188,15 +188,15 @@ export default function DashboardView({
             <div className="space-y-3">
               {openComplaints.slice(0, 3).map((c) => (
                 <div key={c.id} className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <div className="flex justify-between items-start">
-                    <span className="text-xs font-bold text-slate-700">{getRoomLocation(c.roomNumber, roomByNumber)}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-medium ${
+                  <div className="flex justify-between items-start gap-2">
+                    <span className="text-xs font-bold text-slate-700 min-w-0">{getRoomLocation(c.roomNumber, roomByNumber)}</span>
+                    <span className={`text-[10px] px-2 py-0.5 rounded font-medium shrink-0 ${
                       c.status === 'in_progress' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {c.status === 'in_progress' ? 'Dikerjakan' : 'Belum Selesai'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 mt-1 line-clamp-2">{c.issue}</p>
+                  <p className="text-xs text-slate-600 mt-1 line-clamp-2 break-words">{c.issue}</p>
                 </div>
               ))}
               {openComplaints.length === 0 && (
@@ -209,7 +209,7 @@ export default function DashboardView({
             <button 
               type="button"
               onClick={onOpenComplaintModal}
-              className="w-full py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
+              className="w-full py-2 min-h-[38px] border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
             >
               + Catat Keluhan Baru
             </button>

@@ -74,9 +74,9 @@ export default function ReceiptModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-4 sm:p-6 border border-slate-200 print:border-none print:shadow-none print:p-0 print:max-w-none max-h-[94vh] print:max-h-none flex flex-col">
-        <div className="overflow-y-auto min-h-0 print:overflow-visible">
-        <div id="receipt-area" className="relative border-2 border-dashed border-[#bca878] p-6 rounded-2xl bg-[#fffdf8]">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-4 sm:p-6 border border-slate-200 print:border-none print:shadow-none print:p-0 print:max-w-none max-h-[94dvh] sm:max-h-[90dvh] print:max-h-none flex flex-col">
+        <div className="overflow-y-auto min-h-0 flex-1 print:overflow-visible">
+        <div id="receipt-area" className="relative border-2 border-dashed border-[#bca878] p-4 sm:p-6 rounded-2xl bg-[#fffdf8]">
           <div className="text-center pb-4 border-b border-dashed border-slate-300">
             <div className="flex justify-center mb-2">
               <Logo3A size="lg" className="brand-logo-print" />
@@ -87,39 +87,39 @@ export default function ReceiptModal({
           </div>
 
           <div className="py-4 space-y-2.5 text-xs text-slate-600">
-            <div className="flex justify-between">
-              <span>No. Kuitansi:</span>
-              <span className="font-mono font-bold text-slate-900">{receiptTrx.id}</span>
+            <div className="flex justify-between items-start gap-3">
+              <span className="shrink-0">No. Kuitansi:</span>
+              <span className="font-mono font-bold text-slate-900 text-right min-w-0 break-words">{receiptTrx.id}</span>
             </div>
-            <div className="flex justify-between">
-              <span>Tanggal Pembayaran:</span>
-              <span className="font-medium text-slate-800">{formatDate(receiptTrx.date)}</span>
+            <div className="flex justify-between items-start gap-3">
+              <span className="shrink-0">Tanggal Pembayaran:</span>
+              <span className="font-medium text-slate-800 text-right min-w-0 break-words">{formatDate(receiptTrx.date)}</span>
             </div>
-            <div className="flex justify-between">
-              <span>Diterima dari:</span>
-              <span className="font-bold text-slate-900">{receiptTrx.tenantName}</span>
+            <div className="flex justify-between items-start gap-3">
+              <span className="shrink-0">Diterima dari:</span>
+              <span className="font-bold text-slate-900 text-right min-w-0 break-words">{receiptTrx.tenantName}</span>
             </div>
-            <div className="flex justify-between">
-              <span>Untuk Sewa:</span>
-              <span className="font-bold text-slate-900">{getRoomLocation(receiptTrx.roomNumber, roomByNumber)}</span>
+            <div className="flex justify-between items-start gap-3">
+              <span className="shrink-0">Untuk Sewa:</span>
+              <span className="font-bold text-slate-900 text-right min-w-0 break-words">{getRoomLocation(receiptTrx.roomNumber, roomByNumber)}</span>
             </div>
-            <div className="flex justify-between">
-              <span>Keterangan:</span>
-              <span className="text-slate-700 text-right max-w-[180px]">{formatTransactionNote(receiptTrx, roomByNumber)}</span>
+            <div className="flex justify-between items-start gap-3">
+              <span className="shrink-0">Keterangan:</span>
+              <span className="text-slate-700 text-right min-w-0 break-words">{formatTransactionNote(receiptTrx, roomByNumber)}</span>
             </div>
           </div>
 
-          <div className="py-3 my-2 border-t border-b border-dashed border-slate-300 flex justify-between items-center bg-[#eeeadf]/60 px-3 rounded-lg">
-            <span className="text-sm font-bold text-slate-800 uppercase">Jumlah Bayar:</span>
-            <span className="text-lg font-black text-[#1f3028]">{formatRupiah(receiptTrx.amount)}</span>
+          <div className="py-3 my-2 border-t border-b border-dashed border-slate-300 flex flex-wrap justify-between items-center gap-2 bg-[#eeeadf]/60 px-3 rounded-lg">
+            <span className="text-xs sm:text-sm font-bold text-slate-800 uppercase">Jumlah Bayar:</span>
+            <span className="text-base sm:text-lg font-black text-[#1f3028] whitespace-nowrap">{formatRupiah(receiptTrx.amount)}</span>
           </div>
 
-          <div className="pt-8 flex justify-between items-end text-[11px] text-slate-500">
+          <div className="pt-10 flex justify-between items-end gap-3 text-[11px] text-slate-500">
             <div>
               <p className="italic font-bold text-[#354c3f]">Status: LUNAS SAH</p>
               <p className="text-[10px] text-slate-400">Dicetak digital otomatis</p>
             </div>
-            <div className="text-center">
+            <div className="text-center shrink-0">
               <p className="mb-8">Pengelola Kost,</p>
               <p className="font-bold text-slate-900 border-t border-slate-400 pt-1">Kost Tiga A</p>
             </div>
@@ -127,7 +127,7 @@ export default function ReceiptModal({
 
           <div
             aria-label="Stempel Lunas"
-            className="pointer-events-none select-none absolute bottom-14 left-7 -rotate-12 border-[3px] border-double border-red-600/85 text-red-600/90 px-3 py-1 rounded-sm bg-red-50/15 flex items-center justify-center"
+            className="pointer-events-none select-none absolute bottom-16 left-4 sm:left-7 -rotate-12 border-[3px] border-double border-red-600/85 text-red-600/90 px-3 py-1 rounded-sm bg-red-50/15 flex items-center justify-center"
           >
             <span className="block text-sm font-black tracking-[0.22em] pl-[0.22em] leading-none">
               LUNAS
@@ -140,14 +140,14 @@ export default function ReceiptModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 sm:flex-initial justify-center px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer text-center"
+            className="flex-1 sm:flex-initial justify-center min-h-[40px] px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer text-center"
           >
             Tutup
           </button>
           <button
             type="button"
             onClick={() => handleAction(() => printReceipt())}
-            className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-[#354c3f] hover:bg-[#1f3028] text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
+            className="flex-1 sm:flex-initial justify-center min-h-[40px] px-4 py-2.5 bg-[#354c3f] hover:bg-[#1f3028] text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
           >
             <Printer className="w-4 h-4" /> Cetak
           </button>
@@ -156,7 +156,7 @@ export default function ReceiptModal({
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center disabled:opacity-60"
+              className="flex-1 sm:flex-initial justify-center min-h-[40px] px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center disabled:opacity-60"
             >
               <Download className="w-4 h-4" /> {saving ? 'Menyimpan...' : 'Simpan PDF'}
             </button>
@@ -164,7 +164,7 @@ export default function ReceiptModal({
             <a
               href={currentPdf.url}
               download={`kuitansi-${receiptTrx.id}.pdf`}
-              className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
+              className="flex-1 sm:flex-initial justify-center min-h-[40px] px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center"
             >
               <Download className="w-4 h-4" /> Simpan PDF
             </a>
@@ -176,7 +176,7 @@ export default function ReceiptModal({
                 setPdf(null);
                 setAttempt((value) => value + 1);
               }}
-              className="flex-1 sm:flex-initial justify-center px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center disabled:opacity-60 disabled:cursor-wait"
+              className="flex-1 sm:flex-initial justify-center min-h-[40px] px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow cursor-pointer text-center disabled:opacity-60 disabled:cursor-wait"
             >
               <Download className="w-4 h-4" /> {currentPdf?.error ? 'Coba lagi' : 'Menyiapkan PDF...'}
             </button>

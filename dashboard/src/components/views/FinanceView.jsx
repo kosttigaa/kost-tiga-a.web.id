@@ -36,23 +36,23 @@ export default function FinanceView({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col justify-between">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col justify-between overflow-hidden">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#6d716a]">Pemasukan Kas</span>
-          <p className="text-xl sm:text-2xl font-extrabold text-[#3f6e52] mt-2 font-heading">{formatRupiah(totalIncome)}</p>
+          <p className="text-lg lg:text-2xl font-extrabold text-[#3f6e52] mt-2 font-heading break-words">{formatRupiah(totalIncome)}</p>
         </div>
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col justify-between">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col justify-between overflow-hidden">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#6d716a]">Pengeluaran Operasional</span>
-          <p className="text-xl sm:text-2xl font-extrabold text-[#b97862] mt-2 font-heading">{formatRupiah(totalExpense)}</p>
+          <p className="text-lg lg:text-2xl font-extrabold text-[#b97862] mt-2 font-heading break-words">{formatRupiah(totalExpense)}</p>
         </div>
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col justify-between">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] flex flex-col justify-between overflow-hidden">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#6d716a]">Saldo / Laba Bersih</span>
-          <p className="text-xl sm:text-2xl font-extrabold text-[#354c3f] mt-2 font-heading">{formatRupiah(netProfit)}</p>
+          <p className="text-lg lg:text-2xl font-extrabold text-[#354c3f] mt-2 font-heading break-words">{formatRupiah(netProfit)}</p>
         </div>
       </div>
 
-      {/* Mobile Transactions Card Feed (visible on < md screens) */}
-      <div className="block md:hidden space-y-3">
+      {/* Mobile Transactions Card Feed (visible on < lg screens) */}
+      <div className="block lg:hidden space-y-3">
         <div className="bg-white rounded-xl border border-[#e8e1d1] p-3.5 flex justify-between items-center shadow-xs">
           <h3 className="font-bold text-[#242d29] text-sm font-heading">Riwayat Transaksi</h3>
           <span className="text-xs text-[#6d716a] font-medium">{transactions.length} Mutasi</span>
@@ -69,29 +69,29 @@ export default function FinanceView({
               className="bg-white rounded-2xl border border-[#e8e1d1] p-4 shadow-xs space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${trx.type === 'income' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm leading-tight">{trx.category}</h4>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-slate-900 text-sm leading-tight break-words">{trx.category}</h4>
                     <p className="font-mono text-[11px] text-slate-400 mt-0.5">{trx.id} • {formatDate(trx.date)}</p>
                   </div>
                 </div>
-                <div className={`text-base font-extrabold ${trx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                <div className={`text-base font-extrabold shrink-0 whitespace-nowrap ${trx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {trx.type === 'income' ? '+' : '-'} {formatRupiah(trx.amount)}
                 </div>
               </div>
 
               <div className="bg-[#faf8f5] rounded-xl p-2.5 border border-[#e8e1d1]/70 text-xs text-slate-600 space-y-1">
-                <div className="flex justify-between">
-                  <span className="text-[11px] text-slate-400">Penyewa / Kamar:</span>
-                  <span className="font-semibold text-slate-800">
+                <div className="flex justify-between gap-2">
+                  <span className="text-[11px] text-slate-400 shrink-0">Penyewa / Kamar:</span>
+                  <span className="font-semibold text-slate-800 text-right min-w-0 break-words">
                     {trx.tenantName !== '-' ? trx.tenantName : '-'} ({trx.roomNumber !== '-' ? getRoomLocation(trx.roomNumber, roomByNumber) : 'Umum'})
                   </span>
                 </div>
                 {trx.note && (
                   <div className="flex justify-between gap-2">
                     <span className="text-[11px] text-slate-400 shrink-0">Catatan:</span>
-                    <span className="text-slate-700 text-right">{formatTransactionNote(trx, roomByNumber)}</span>
+                    <span className="text-slate-700 text-right min-w-0 break-words">{formatTransactionNote(trx, roomByNumber)}</span>
                   </div>
                 )}
               </div>
@@ -101,7 +101,7 @@ export default function FinanceView({
                   <button
                     type="button"
                     onClick={() => onSelectReceipt(trx)}
-                    className="flex-1 justify-center min-h-[34px] px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl inline-flex items-center gap-1.5 font-bold transition cursor-pointer"
+                    className="flex-1 justify-center min-h-[38px] px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl inline-flex items-center gap-1.5 font-bold transition cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5" /> Kuitansi
                   </button>
@@ -110,7 +110,7 @@ export default function FinanceView({
                   type="button"
                   onClick={() => onDeleteTransaction(trx)}
                   aria-label={`Hapus transaksi ${trx.id}`}
-                  className={`${trx.type === 'income' ? 'flex-initial' : 'flex-1 justify-center'} min-h-[34px] px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs rounded-xl inline-flex items-center gap-1.5 font-bold transition cursor-pointer`}
+                  className={`${trx.type === 'income' ? 'flex-initial' : 'flex-1 justify-center'} min-h-[38px] px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs rounded-xl inline-flex items-center gap-1.5 font-bold transition cursor-pointer`}
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Hapus
                 </button>
@@ -120,8 +120,8 @@ export default function FinanceView({
         )}
       </div>
 
-      {/* Desktop Transactions Table (visible on >= md screens) */}
-      <div className="hidden md:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
+      {/* Desktop Transactions Table (visible on >= lg screens) */}
+      <div className="hidden lg:block bg-white rounded-xl border border-[#e8e1d1] shadow-[0_1px_3px_rgba(36,45,41,0.04)] overflow-hidden">
         <div className="p-4 border-b border-[#e8e1d1] flex justify-between items-center">
           <h3 className="font-bold text-[#242d29] font-heading">Riwayat Mutasi Terakhir</h3>
           <span className="text-xs text-[#6d716a]">{transactions.length} Transaksi Tercatat</span>
@@ -148,7 +148,7 @@ export default function FinanceView({
               ) : (
                 transactions.map((trx) => (
                   <tr key={trx.id} className="hover:bg-slate-50/80">
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <p className="font-mono text-xs font-bold text-slate-600">{trx.id}</p>
                       <p className="text-xs text-slate-400">{formatDate(trx.date)}</p>
                     </td>
@@ -163,7 +163,7 @@ export default function FinanceView({
                       <p className="text-slate-800 font-medium">{trx.tenantName !== '-' ? trx.tenantName : '-'}</p>
                       <p className="text-xs text-slate-400">{trx.roomNumber !== '-' ? getRoomLocation(trx.roomNumber, roomByNumber) : 'Umum'}</p>
                     </td>
-                    <td className={`py-3.5 px-4 text-right font-bold ${trx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    <td className={`py-3.5 px-4 text-right font-bold whitespace-nowrap ${trx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {trx.type === 'income' ? '+' : '-'} {formatRupiah(trx.amount)}
                     </td>
                     <td className="py-3.5 px-4 text-center">
@@ -171,7 +171,7 @@ export default function FinanceView({
                         <button
                           type="button"
                           onClick={() => onSelectReceipt(trx)}
-                          className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg inline-flex items-center gap-1 font-medium transition cursor-pointer"
+                          className="min-h-[36px] px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg inline-flex items-center gap-1 font-medium transition cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5" /> Kuitansi
                         </button>
@@ -184,7 +184,7 @@ export default function FinanceView({
                         type="button"
                         onClick={() => onDeleteTransaction(trx)}
                         aria-label={`Hapus transaksi ${trx.id}`}
-                        className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs rounded-lg inline-flex items-center gap-1 font-medium transition cursor-pointer"
+                        className="min-h-[36px] px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs rounded-lg inline-flex items-center gap-1 font-medium transition cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" /> Hapus
                       </button>

@@ -84,7 +84,7 @@ export default function TransactionModal({
   return (
     <Modal title="Catat Pemasukan / Pengeluaran" onClose={onClose} maxWidth="max-w-md">
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Jenis Transaksi</label>
             <select
@@ -153,7 +153,7 @@ export default function TransactionModal({
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar (Opsional)</label>
             <select
