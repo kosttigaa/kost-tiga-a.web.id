@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
   BedDouble,
@@ -39,6 +39,15 @@ export default function HeaderNav({
 }) {
   const [isExportOpen, setIsExportOpen] = useState(false);
 
+  useEffect(() => {
+    if (!isExportOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsExportOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isExportOpen]);
+
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-[#e8e1d1] bg-[rgba(255,253,248,0.92)] backdrop-blur-md">
@@ -50,8 +59,7 @@ export default function HeaderNav({
             </h1>
           </div>
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
+            <div
               role="status"
               aria-live="polite"
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white shadow-xs transition-colors ${
@@ -59,16 +67,16 @@ export default function HeaderNav({
                   ? 'bg-rose-600'
                   : syncState === 'saving'
                     ? 'bg-emerald-700'
-                    : 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-emerald-600'
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white" />
               <span>
                 {syncState === 'saving' && 'Menyimpan…'}
                 {syncState === 'saved' && 'Online'}
                 {syncState === 'error' && 'Gagal menyimpan…'}
               </span>
-            </button>
+            </div>
           </div>
         </div>
       </header>
@@ -87,13 +95,14 @@ export default function HeaderNav({
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-[#1f3028] text-[#fffdf8] shadow-xs'
                       : 'text-[#4a534e] hover:bg-white/80 hover:text-[#242d29]'
                   }`}
                 >
-                  <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'opacity-95' : 'opacity-70'}`} />
+                  <Icon aria-hidden="true" className={`h-4 w-4 shrink-0 ${isActive ? 'opacity-95' : 'opacity-70'}`} />
                   <span>{label}</span>
                   {id === 'rooms' && (
                     <span
@@ -134,7 +143,7 @@ export default function HeaderNav({
                   aria-expanded={isExportOpen}
                   className="w-full sm:w-auto inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#e8e1d1] bg-white px-3.5 text-[13px] font-bold text-[#3c4540] hover:border-[#d8cba9] hover:bg-[#eeeadf] hover:text-[#242d29] shadow-xs transition-all cursor-pointer"
                 >
-                  <Download className="h-4 w-4 shrink-0 text-[#526b5b]" />
+                  <Download aria-hidden="true" className="h-4 w-4 shrink-0 text-[#526b5b]" />
                   <span>Ekspor</span>
                 </button>
                 {isExportOpen && (
@@ -153,9 +162,9 @@ export default function HeaderNav({
                           className="flex w-full items-center gap-2 px-4 py-2.5 min-h-[40px] text-left text-xs font-semibold text-[#3c4540] hover:bg-[#eeeadf] cursor-pointer"
                         >
                           {option.name === 'database' ? (
-                            <Database className="h-4 w-4 text-[#354c3f]" />
+                            <Database aria-hidden="true" className="h-4 w-4 text-[#354c3f]" />
                           ) : (
-                            <FileSpreadsheet className="h-4 w-4 text-[#2e6930]" />
+                            <FileSpreadsheet aria-hidden="true" className="h-4 w-4 text-[#2e6930]" />
                           )}
                           {option.label}
                         </button>
@@ -170,7 +179,7 @@ export default function HeaderNav({
               onClick={onLogout}
               className="flex-1 sm:flex-initial inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#e8e1d1] bg-white px-3.5 text-[13px] font-bold text-[#3c4540] hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 shadow-xs transition-all cursor-pointer"
             >
-              <LogOut className="h-4 w-4 shrink-0 opacity-70" />
+              <LogOut aria-hidden="true" className="h-4 w-4 shrink-0 opacity-70" />
               <span>Keluar</span>
             </button>
           </div>

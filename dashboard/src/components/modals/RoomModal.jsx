@@ -122,8 +122,9 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar</label>
+            <label htmlFor="room-number" className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar</label>
             <input
+              id="room-number"
               required
               name="number"
               defaultValue={editingRoom ? getRoomDisplayNumber(editingRoom.number) : ''}
@@ -133,8 +134,9 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Lokasi Kost</label>
+            <label htmlFor="room-location" className="text-xs font-semibold text-slate-600 block mb-1">Lokasi Kost</label>
             <select
+              id="room-location"
               name="locationId"
               defaultValue={editingRoom?.locationId || 'athaya'}
               disabled={Boolean(editingRoom)}
@@ -149,8 +151,9 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Tipe Kamar</label>
+            <label htmlFor="room-type" className="text-xs font-semibold text-slate-600 block mb-1">Tipe Kamar</label>
             <select
+              id="room-type"
               required
               name="type"
               value={selectedType}
@@ -163,8 +166,9 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Tarif Sewa Per Bulan (Rp)</label>
+            <label htmlFor="room-price" className="text-xs font-semibold text-slate-600 block mb-1">Tarif Sewa Per Bulan (Rp)</label>
             <input
+              id="room-price"
               required
               type="number"
               name="price"
@@ -177,19 +181,20 @@ export default function RoomModal({ isOpen, onClose, editingRoom, onSave }) {
 
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-bold text-slate-700 block">Pilihan Fasilitas Kamar</label>
+            <span id="room-facilities-label" className="text-xs font-bold text-slate-700 block">Pilihan Fasilitas Kamar</span>
             <span className="text-[11px] text-slate-400">
               {selectedFacilities.length} dari {availableFacilities.length} fasilitas aktif
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2 bg-slate-50 rounded-xl border border-slate-200">
+          <div role="group" aria-labelledby="room-facilities-label" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2 bg-slate-50 rounded-xl border border-slate-200">
             {availableFacilities.map((facility) => {
               const active = isFacilityActive(facility.name);
               return (
                 <button
                   key={facility.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => toggleFacility(facility.name)}
                   className={`flex items-start gap-2.5 p-3 rounded-xl text-left border transition-all cursor-pointer ${
                     active

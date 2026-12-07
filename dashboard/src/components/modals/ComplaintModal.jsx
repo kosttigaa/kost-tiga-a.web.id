@@ -27,8 +27,9 @@ export default function ComplaintModal({
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar</label>
+            <label htmlFor="complaint-room" className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar</label>
             <select
+              id="complaint-room"
               required
               name="roomNumber"
               defaultValue=""
@@ -41,10 +42,12 @@ export default function ComplaintModal({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Nama Pelapor</label>
+            <label htmlFor="complaint-tenant" className="text-xs font-semibold text-slate-600 block mb-1">Nama Pelapor</label>
             <input
+              id="complaint-tenant"
               required
               name="tenantName"
+              autoComplete="name"
               placeholder="Nama anak kost"
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
             />
@@ -52,8 +55,9 @@ export default function ComplaintModal({
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1">Kendala / Keluhan Kerusakan</label>
+          <label htmlFor="complaint-issue" className="text-xs font-semibold text-slate-600 block mb-1">Kendala / Keluhan Kerusakan</label>
           <textarea
+            id="complaint-issue"
             required
             name="issue"
             rows={3}
@@ -64,8 +68,9 @@ export default function ComplaintModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Prioritas</label>
+            <label htmlFor="complaint-priority" className="text-xs font-semibold text-slate-600 block mb-1">Prioritas</label>
             <select
+              id="complaint-priority"
               name="priority"
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
             >
@@ -75,8 +80,9 @@ export default function ComplaintModal({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Estimasi Biaya Servis (Rp)</label>
+            <label htmlFor="complaint-cost" className="text-xs font-semibold text-slate-600 block mb-1">Estimasi Biaya Servis (Rp)</label>
             <input
+              id="complaint-cost"
               type="number"
               name="costEst"
               defaultValue={50000}

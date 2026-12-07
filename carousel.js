@@ -8,6 +8,7 @@
     const dots = carousel.querySelectorAll(".carousel-dot");
     if (!track || slides.length <= 1) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let currentIndex = 0;
 
     function updateState(index) {
@@ -15,14 +16,20 @@
       currentIndex = index;
       if (counterCur) counterCur.textContent = currentIndex + 1;
       dots.forEach((dot, i) => {
-        dot.classList.toggle("is-active", i === currentIndex);
+        const active = i === currentIndex;
+        dot.classList.toggle("is-active", active);
+        if (active) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
       });
       const badge = carousel.querySelector(".photo-disclaimer");
       if (badge && slides[currentIndex]) {
         const text = slides[currentIndex].dataset.badge;
         if (text) {
           badge.textContent = text;
-          badge.style.background = text === "Foto asli" ? "#15803d" : "rgb(32 26 50 / 82%)";
+          badge.classList.toggle("photo-disclaimer--real", text === "Foto asli");
         }
       }
     }
@@ -32,7 +39,7 @@
       if (!target) return;
       track.scrollTo({
         left: target.offsetLeft,
-        behavior: "smooth"
+        behavior: reducedMotion ? "auto" : "smooth"
       });
       updateState(index);
     }
@@ -82,6 +89,14 @@
         e.preventDefault();
         scrollToIndex((currentIndex + 1) % slides.length);
       }
+    });
+  });
+
+  document.querySelectorAll(".nav-mobile-menu").forEach((menu) => {
+    menu.querySelectorAll(".nav-mobile-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.open = false;
+      });
     });
   });
 })();

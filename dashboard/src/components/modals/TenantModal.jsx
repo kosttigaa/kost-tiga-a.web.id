@@ -124,10 +124,12 @@ export default function TenantModal({
         )}
 
         <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1">Nama Lengkap Penghuni</label>
+          <label htmlFor="tenant-name" className="text-xs font-semibold text-slate-600 block mb-1">Nama Lengkap Penghuni</label>
           <input
+            id="tenant-name"
             required
             name="name"
+            autoComplete="name"
             defaultValue={editingTenant?.name || ''}
             placeholder="Misal: Bagas Saputra"
             className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
@@ -136,18 +138,24 @@ export default function TenantModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor WhatsApp / HP</label>
+            <label htmlFor="tenant-phone" className="text-xs font-semibold text-slate-600 block mb-1">Nomor WhatsApp / HP</label>
             <input
+              id="tenant-phone"
+              type="tel"
+              inputMode="tel"
               required
               name="phone"
+              autoComplete="tel"
               defaultValue={editingTenant?.phone || ''}
               placeholder="0812xxxxxxxx"
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">No. KTP / NIK</label>
+            <label htmlFor="tenant-ktp" className="text-xs font-semibold text-slate-600 block mb-1">No. KTP / NIK</label>
             <input
+              id="tenant-ktp"
+              inputMode="numeric"
               required
               name="ktp"
               defaultValue={editingTenant?.ktp || ''}
@@ -159,8 +167,9 @@ export default function TenantModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Pilih Kamar Kosong</label>
+            <label htmlFor="tenant-room" className="text-xs font-semibold text-slate-600 block mb-1">Pilih Kamar Kosong</label>
             <select
+              id="tenant-room"
               name="roomNumber"
               required
               value={selectedRoomNumber}
@@ -185,8 +194,9 @@ export default function TenantModal({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Uang Deposit (Rp)</label>
+            <label htmlFor="tenant-deposit" className="text-xs font-semibold text-slate-600 block mb-1">Uang Deposit (Rp)</label>
             <input
+              id="tenant-deposit"
               type="number"
               name="deposit"
               defaultValue={editingTenant?.deposit ?? 500000}
@@ -197,8 +207,9 @@ export default function TenantModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Tanggal Masuk</label>
+            <label htmlFor="tenant-entry-date" className="text-xs font-semibold text-slate-600 block mb-1">Tanggal Masuk</label>
             <input
+              id="tenant-entry-date"
               type="date"
               required
               name="entryDate"
@@ -208,8 +219,9 @@ export default function TenantModal({
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Tanggal Jatuh Tempo</label>
+            <label htmlFor="tenant-due-date" className="text-xs font-semibold text-slate-600 block mb-1">Tanggal Jatuh Tempo</label>
             <input
+              id="tenant-due-date"
               type="date"
               required
               name="dueDate"
@@ -221,8 +233,9 @@ export default function TenantModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Status Pembayaran</label>
+            <label htmlFor="tenant-payment-status" className="text-xs font-semibold text-slate-600 block mb-1">Status Pembayaran</label>
             <select
+              id="tenant-payment-status"
               name="paymentStatus"
               defaultValue={editingTenant?.paymentStatus || 'paid'}
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none cursor-pointer"
@@ -233,8 +246,11 @@ export default function TenantModal({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Kontak Darurat / Ortu</label>
+            <label htmlFor="tenant-emergency-contact" className="text-xs font-semibold text-slate-600 block mb-1">Kontak Darurat / Ortu</label>
             <input
+              id="tenant-emergency-contact"
+              type="tel"
+              inputMode="tel"
               name="emergencyContact"
               defaultValue={editingTenant?.emergencyContact || ''}
               placeholder="0812... (Orang Tua)"
@@ -262,7 +278,7 @@ export default function TenantModal({
         {!isEditing && (
           <div className="p-3 bg-blue-50/70 border border-blue-100 rounded-xl">
             <div className="flex flex-wrap justify-between items-center gap-1.5 mb-1">
-              <label className="text-xs font-bold text-blue-900">
+              <label htmlFor="tenant-first-payment" className="text-xs font-bold text-blue-900">
                 Pembayaran Pertama Masuk (Otomatis Masuk Kas)
               </label>
               {selectedRoomObj && (
@@ -272,6 +288,7 @@ export default function TenantModal({
               )}
             </div>
             <input
+              id="tenant-first-payment"
               type="number"
               name="firstPayment"
               value={firstPayment}

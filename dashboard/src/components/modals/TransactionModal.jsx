@@ -86,8 +86,9 @@ export default function TransactionModal({
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Jenis Transaksi</label>
+            <label htmlFor="tx-type" className="text-xs font-semibold text-slate-600 block mb-1">Jenis Transaksi</label>
             <select
+              id="tx-type"
               name="type"
               defaultValue={initialData?.type || 'income'}
               className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none font-medium"
@@ -97,8 +98,9 @@ export default function TransactionModal({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Tanggal</label>
+            <label htmlFor="tx-date" className="text-xs font-semibold text-slate-600 block mb-1">Tanggal</label>
             <input
+              id="tx-date"
               type="date"
               required
               name="date"
@@ -109,8 +111,9 @@ export default function TransactionModal({
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1">Kategori Transaksi</label>
+          <label htmlFor="tx-category" className="text-xs font-semibold text-slate-600 block mb-1">Kategori Transaksi</label>
           <select
+            id="tx-category"
             name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
@@ -127,8 +130,9 @@ export default function TransactionModal({
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1">Nominal (Rp)</label>
+          <label htmlFor="tx-amount" className="text-xs font-semibold text-slate-600 block mb-1">Nominal (Rp)</label>
           <input
+            id="tx-amount"
             required
             type="number"
             name="amount"
@@ -141,8 +145,9 @@ export default function TransactionModal({
 
         {isMonthlyRent && (
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Periode Tagihan (Bulan Sewa)</label>
+            <label htmlFor="tx-billing-month" className="text-xs font-semibold text-slate-600 block mb-1">Periode Tagihan (Bulan Sewa)</label>
             <input
+              id="tx-billing-month"
               type="month"
               required
               name="billingMonth"
@@ -155,8 +160,9 @@ export default function TransactionModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar (Opsional)</label>
+            <label htmlFor="tx-room" className="text-xs font-semibold text-slate-600 block mb-1">Nomor Kamar (Opsional)</label>
             <select
+              id="tx-room"
               name="roomNumber"
               value={roomNumber}
               onChange={handleRoomChange}
@@ -169,11 +175,12 @@ export default function TransactionModal({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600 block mb-1">
+            <label htmlFor="tx-tenant" className="text-xs font-semibold text-slate-600 block mb-1">
               {isMonthlyRent ? 'Nama Penghuni' : 'Nama Penghuni (Opsional)'}
             </label>
             {isMonthlyRent ? (
               <select
+                id="tx-tenant"
                 name="tenantName"
                 value={tenantName}
                 onChange={handleTenantSelect}
@@ -191,6 +198,7 @@ export default function TransactionModal({
               </select>
             ) : (
               <input
+                id="tx-tenant"
                 name="tenantName"
                 value={tenantName}
                 onChange={(e) => setTenantName(e.target.value)}
@@ -202,8 +210,9 @@ export default function TransactionModal({
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-600 block mb-1">Keterangan / Catatan</label>
+          <label htmlFor="tx-note" className="text-xs font-semibold text-slate-600 block mb-1">Keterangan / Catatan</label>
           <textarea
+            id="tx-note"
             name="note"
             rows={2}
             defaultValue={initialData?.note || ''}
