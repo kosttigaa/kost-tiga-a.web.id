@@ -735,9 +735,11 @@ export default function BillsView({
                             <option value="paid">✓ Lunas</option>
                           </select>
                         </div>
-                        <p className="text-[10px] text-slate-400 mt-1">
-                          {effectiveStatus === 'paid' ? 'Telah diverifikasi lunas' : 'Default belum bayar'}
-                        </p>
+                        {effectiveStatus === 'paid' && (
+                          <p className="text-[10px] text-slate-400 mt-1">
+                            Telah diverifikasi lunas
+                          </p>
+                        )}
                       </td>
 
                       {/* 5. Aksi / Tindakan */}
