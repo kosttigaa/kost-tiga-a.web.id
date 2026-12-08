@@ -380,11 +380,13 @@ export default function App() {
     const mapped = unpaid.map(t => {
       const dueDateThisMonth = computeDueDateForMonth(t, curYear, curMonth);
       const dueObj = new Date(dueDateThisMonth + 'T00:00:00');
+      const isDueToday = !Number.isNaN(dueObj.getTime()) && now.getTime() === dueObj.getTime();
       const isOverdue = now > dueObj || t.monthlyStatus?.[currentMonthKey] === 'overdue' || t.paymentStatus === 'overdue';
 
       return {
         ...t,
         dueDate: dueDateThisMonth,
+        isDueToday,
         effectivePaymentStatus: isOverdue ? 'overdue' : 'pending',
       };
     });

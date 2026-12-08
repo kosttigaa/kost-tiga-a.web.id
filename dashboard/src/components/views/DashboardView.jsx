@@ -134,34 +134,58 @@ export default function DashboardView({
             </button>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="space-y-2">
             {overdueTenants.length === 0 ? (
               <div className="py-8 text-center text-slate-400 text-sm">Semua pembayaran penghuni bulan ini lunas! 🎉</div>
             ) : (
               overdueTenants.map((t) => {
                 const isOverdue = (t.effectivePaymentStatus || t.paymentStatus) === 'overdue';
+                const isDueToday = Boolean(t.isDueToday);
+                const rowHighlightClass = isOverdue
+                  ? 'bg-rose-50 border-rose-200'
+                  : isDueToday
+                    ? 'bg-amber-50 border-amber-200'
+                    : 'bg-white border-slate-100 hover:bg-slate-50/70';
+                const roomBadgeClass = isOverdue
+                  ? 'bg-rose-100 text-rose-700'
+                  : isDueToday
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-slate-100 text-slate-700';
+                const dueTextClass = isOverdue
+                  ? 'text-rose-700 font-medium'
+                  : isDueToday
+                    ? 'text-amber-800 font-medium'
+                    : 'text-slate-500';
+                const badgeClass = isOverdue
+                  ? 'bg-rose-100 text-rose-700 font-semibold'
+                  : isDueToday
+                    ? 'bg-amber-200/80 text-amber-900 font-semibold'
+                    : 'bg-amber-100 text-amber-700';
+                const badgeLabel = isOverdue
+                  ? 'Telat Bayar'
+                  : isDueToday
+                    ? 'Jatuh Tempo Hari Ini'
+                    : 'Menunggu Bayar';
                 return (
-                  <div key={t.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div key={t.id} className={`p-3 rounded-xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${rowHighlightClass}`}>
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-700 text-xs shrink-0">
+                      <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${roomBadgeClass}`}>
                         {getRoomDisplayNumber(t.roomNumber)}
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-slate-800">{t.name}</p>
                         <p className="text-xs text-slate-500">{getRoomLocation(t.roomNumber, roomByNumber)}</p>
-                        <p className="text-xs text-slate-500">Jatuh Tempo: {formatDate(t.dueDate)}</p>
+                        <p className={`text-xs ${dueTextClass}`}>Jatuh Tempo: {formatDate(t.dueDate)}</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-                      <span className={`px-2.5 py-1 text-xs rounded-full font-medium ${
-                        isOverdue ? 'bg-rose-100 text-rose-700 font-semibold' : 'bg-amber-100 text-amber-700'
-                      }`}>
-                        {isOverdue ? 'Telat Bayar' : 'Menunggu Bayar'}
+                      <span className={`px-2.5 py-1 text-xs rounded-full font-medium ${badgeClass}`}>
+                        {badgeLabel}
                       </span>
                       <button
                         type="button"
                         onClick={() => onSendWhatsAppReminder(t, t.dueDate)}
-                        className="px-3 py-1.5 min-h-[38px] shrink-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+                        className="px-3 py-1.5 min-h-[38px] shrink-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 rounded-lg text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
                       >
                         <Send className="w-3.5 h-3.5" /> WA Tagihan
                       </button>
