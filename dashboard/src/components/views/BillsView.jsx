@@ -557,7 +557,7 @@ export default function BillsView({
                     }`}
                   >
                     <option value="pending">⏳ Belum bayar</option>
-                    <option value="overdue">⚠️ Telat / Lewat Tempo</option>
+                    <option value="overdue">⚠️ Telat</option>
                     <option value="paid">✓ Lunas</option>
                   </select>
                 </div>
@@ -731,7 +731,7 @@ export default function BillsView({
                             }`}
                           >
                             <option value="pending">⏳ Belum bayar</option>
-                            <option value="overdue">⚠️ Telat / Lewat Tempo</option>
+                            <option value="overdue">⚠️ Telat</option>
                             <option value="paid">✓ Lunas</option>
                           </select>
                         </div>

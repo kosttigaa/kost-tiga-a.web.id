@@ -105,10 +105,10 @@ export default function TenantsView({
                     <span className="font-mono text-[11px] text-slate-700 text-right min-w-0 break-all">{tenant.ktp}</span>
                   </div>
                 )}
-                <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                  <span className="text-[11px] text-slate-400 shrink-0">Masuk & Jatuh Tempo:</span>
-                  <span className="font-medium text-slate-800">
-                    {formatDate(tenant.entryDate)} → <strong className="text-slate-900">{formatDate(tenant.dueDate)}</strong>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[11px] text-slate-400 shrink-0">Tgl Masuk:</span>
+                  <span className="font-medium text-slate-800 text-right">
+                    {formatDate(tenant.entryDate)}
                   </span>
                 </div>
                 {tenant.deposit > 0 && (
@@ -175,14 +175,13 @@ export default function TenantsView({
                 <th className="py-3.5 px-4">Penghuni & Kamar</th>
                 <th className="py-3.5 px-4">Kontak / KTP</th>
                 <th className="py-3.5 px-4">Tgl Masuk</th>
-                <th className="py-3.5 px-4">Jatuh Tempo</th>
                 <th className="py-3.5 px-4 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredTenants.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-400 text-sm">
+                  <td colSpan={4} className="py-8 text-center text-slate-400 text-sm">
                     {tenantSearch ? 'Tidak ada penghuni yang sesuai pencarian.' : 'Belum ada penghuni terdaftar.'}
                   </td>
                 </tr>
@@ -213,7 +212,6 @@ export default function TenantsView({
                       <p className="text-xs text-slate-400 font-mono">NIK: {tenant.ktp}</p>
                     </td>
                     <td className="py-4 px-4 text-slate-600 whitespace-nowrap">{formatDate(tenant.entryDate)}</td>
-                    <td className="py-4 px-4 font-medium text-slate-900 whitespace-nowrap">{formatDate(tenant.dueDate)}</td>
                     <td className="py-4 px-4">
                       <div className="flex items-center justify-center gap-2">
                         <button
