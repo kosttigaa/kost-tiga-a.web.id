@@ -50,8 +50,7 @@ if ($LASTEXITCODE -ne 0) { throw "Build dashboard gagal." }
 Pop-Location
 
 $servers = @(
-  @{ Name = 'VPS Utama'; Host = 'admin@162.35.43.69' },
-  @{ Name = 'VPS Backup'; Host = 'admin@147.139.130.126' }
+  @{ Name = 'VPS Utama'; Host = 'admin@162.35.43.69' }
 )
 $remoteDir = '/var/www/kost-tiga-a.web.id'
 
@@ -93,4 +92,4 @@ foreach ($srv in $servers) {
   Write-Output "[$srvName] Berhasil diperbarui dan aktif."
 }
 
-Write-Output "Deploy selesai ke semua server. Terakhir diperbarui: $label"
+Write-Output "Deploy selesai ke VPS Utama. Terakhir diperbarui: $label"

@@ -24,10 +24,12 @@ Apply this 3-stage procedure to all feature additions, bug fixes, and content up
 2. Wait until the user sends an explicit approval command (for example: `"deploy"`, `"approved"`, or `"lanjutkan"`).
 
 ### Stage 3: Deploy to the Production VPS
+Do not deploy production releases to Backup VPS.
+
 1. Commit all verified changes to the active Git branch.
 2. Run the deployment script from the workspace root:
    `pwsh -NoProfile -Command "Set-Location 'kost-tiga-a.web.id'; .\deploy.ps1 -Message '<commit message>'"`
 3. Monitor the dashboard build and Git push to the `origin` and `personal` remotes.
-4. Make sure the file transfer completes on Primary VPS (`162.35.43.69`) and Backup VPS (`147.139.130.126`).
-5. Make sure PM2 restarts `kost-tiga-a` and `dashboard-kost` on both servers.
+4. Make sure the file transfer completes on Primary VPS (`162.35.43.69`).
+5. Make sure PM2 restarts `kost-tiga-a` and `dashboard-kost` on Primary VPS.
 6. Check `https://kost-tiga-a.web.id/` and `https://kost-tiga-a.web.id/dashboard/` to confirm that the production site is online.
