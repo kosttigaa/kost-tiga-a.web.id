@@ -232,6 +232,58 @@ describe("static website server", () => {
     assert.equal(missing.headers.get("x-frame-options"), "SAMEORIGIN");
   });
 
+  it("includes SEO metadata, structured data, FAQ parity, and optimized images across variants", async () => {
+    for (const route of ["/", "/2.html", "/3.html", "/4.html", "/5.html", "/6.html"]) {
+      const response = await fetch(`${baseUrl}${route}`);
+      assert.equal(response.status, 200, route);
+      const html = await response.text();
+
+      const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+      assert.equal(h1Matches.length, 1, `${route} h1 count`);
+      const h1Text = h1Matches[0][1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      assert.match(h1Text, /Jatimakmur/, route);
+      assert.match(h1Text, /Pondok Gede Bekasi/, route);
+
+      const titleMatch = /<title>([^<]+)<\/title>/i.exec(html);
+      assert.ok(titleMatch, `${route} title`);
+      assert.ok(titleMatch[1].length >= 50 && titleMatch[1].length <= 60, `${route} title length ${titleMatch[1].length}`);
+
+      const descMatch = /<meta name="description" content="([^"]+)"/i.exec(html);
+      assert.ok(descMatch, `${route} description`);
+      assert.ok(descMatch[1].length >= 145 && descMatch[1].length <= 160, `${route} description length ${descMatch[1].length}`);
+
+      const jsonLdMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i.exec(html);
+      assert.ok(jsonLdMatch, `${route} json-ld`);
+      const schema = JSON.parse(jsonLdMatch[1]);
+      const graph = schema["@graph"];
+      assert.ok(Array.isArray(graph), `${route} @graph`);
+      assert.ok(graph.some((node) => node["@type"] === "WebSite"), `${route} WebSite`);
+
+      const businesses = graph.filter((node) => node["@type"] === "LodgingBusiness");
+      assert.equal(businesses.length, 2, `${route} LodgingBusiness count`);
+      for (const biz of businesses) {
+        assert.match(biz.address?.streetAddress ?? "", /Pondok Gede/, route);
+        assert.ok(biz.aggregateRating?.ratingValue, route);
+      }
+
+      const faqNode = graph.find((node) => node["@type"] === "FAQPage");
+      assert.ok(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length === 5, `${route} FAQPage`);
+      const summaries = [...html.matchAll(/<details class="faq-item">\s*<summary>([^<]+)<\/summary>/gi)].map((m) => m[1].trim());
+      assert.deepEqual(summaries, faqNode.mainEntity.map((q) => q.name), `${route} FAQ summary parity`);
+
+      assert.match(html, /<img src="img\/athaya\/1\.jpg"[^>]*loading="eager"[^>]*fetchpriority="high"/, `${route} 1.jpg priority`);
+      for (let i = 2; i <= 9; i += 1) {
+        const slideImg = new RegExp(`<img src="img/athaya/${i}\\.jpg"[^>]*loading="lazy"[^>]*fetchpriority="low"`);
+        assert.match(html, slideImg, `${route} ${i}.jpg priority`);
+      }
+    }
+
+    for (let i = 1; i <= 9; i += 1) {
+      const info = await stat(new URL(`../img/athaya/${i}.jpg`, import.meta.url));
+      assert.ok(info.size < 102400, `img/athaya/${i}.jpg size ${info.size} must be < 102400 bytes`);
+    }
+  });
+
   it("records valid WhatsApp clicks and rejects invalid ones", async () => {
     const ok = await postClick({ target: "alya", page: "3.html", slot: "mobile-bar" });
     assert.equal(ok.status, 204);
