@@ -88,7 +88,9 @@ foreach ($srv in $servers) {
   ssh -i $sshKey -o IdentitiesOnly=yes $target "pm2 restart kost-tiga-a && pm2 restart dashboard-kost --update-env"
   if ($LASTEXITCODE -ne 0) { throw "Restart PM2 di $srvName gagal." }
 
-  ssh -i $sshKey -o IdentitiesOnly=yes $target "sleep 2; curl -fsS -o /dev/null http://127.0.0.1:3000/ && curl -fsS -o /dev/null http://127.0.0.1:5000/api/data -H 'Authorization: Bearer dummy' || true"
+  $healthCmd = 'sleep 2; site_code=$(curl -s --max-time 5 -o /dev/null -w %{http_code} http://127.0.0.1:3000/); api_code=$(curl -s --max-time 5 -o /dev/null -w %{http_code} http://127.0.0.1:5000/api/data); echo site:$site_code api:$api_code; test x$site_code = x200 && test x$api_code = x401'
+  ssh -i $sshKey -o IdentitiesOnly=yes $target $healthCmd
+  if ($LASTEXITCODE -ne 0) { throw "Health check di $srvName gagal." }
   Write-Output "[$srvName] Berhasil diperbarui dan aktif."
 }
 
